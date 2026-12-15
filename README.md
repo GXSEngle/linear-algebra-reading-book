@@ -298,7 +298,7 @@ GitHub 仓库已创建：<https://github.com/GXSEngle/linear-algebra-reading-boo
 | Build command | `pnpm build` |
 | Publish directory | `dist` |
 | Node | `22` |
-| pnpm | `9`（与 `pnpm-lock.yaml` 的 lockfileVersion 9 匹配） |
+| pnpm | `9`（与 `pnpm-lock.yaml` 的 lockfileVersion 9 匹配；项目不是 workspace，因此没有 `pnpm-workspace.yaml`） |
 | SPA redirect | `/*` → `/index.html`，状态码 `200` |
 
 `/* → /index.html` 是必需的：本项目使用 React Router 的 history 路由，直接访问或刷新 `/chapter/2`、`/chapter/2/practice`、`/chapter/2/exam` 时，必须由 Netlify 回退到 `index.html`。除 `netlify.toml` 外，`public/_redirects` 也带了一条相同规则（会被 Vite 复制到 `dist/_redirects`），所以手动拖拽 `dist/` 部署时同样有效。`.nvmrc` 记录本地 Node 版本为 22。
@@ -333,6 +333,9 @@ npx netlify-cli deploy --prod --dir=dist
 pnpm test
 pnpm build
 ```
+
+> **Netlify 报错排查：`packages field missing or empty`**  
+> 如果仓库根目录存在一个只含构建配置、却没有 `packages:` 字段的 `pnpm-workspace.yaml`，pnpm 会把它当成 workspace 并报这个错。本项目是单包项目，根目录**不应有** `pnpm-workspace.yaml`；该文件已从 Git 移除并加入 `.gitignore`。pnpm 12 在本地运行时会自动重新生成它（只含构建脚本许可），不要提交；Netlify 构建不需要它。
 
 本项目是纯静态前端：没有后端、数据库、登录或环境变量；代码中也没有需要保密的 API Key。`.gitignore` 已排除 `node_modules/`、`dist/`、`_shots/`、`_source/`、`.netlify/` 与 `.env*`；发布前请不要把个人期中试卷文件（`_source/`）或本地截图加入提交。字体与 KaTeX 资源随构建产物一起打包，不依赖外部字体 CDN，Netlify 上无需额外配置。
 

@@ -17,3 +17,7 @@ coverage/
 *.tsbuildinfo
 .tools/
 .gh/
+
+# pnpm 12 auto-generates this for build-script approval; this is a single-package repo,
+# so it must not be committed (an empty workspace file breaks pnpm 9/10 on Netlify).
+pnpm-workspace.yaml

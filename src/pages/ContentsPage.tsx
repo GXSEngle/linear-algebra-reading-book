@@ -20,6 +20,10 @@ export function ContentsPage() {
           <Link to="/chapter/2" className="page-topline-link">
             第二章 · 矩阵
           </Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/chapter/3" className="page-topline-link">
+            第三章 · 向量空间
+          </Link>
           <span aria-hidden="true">/</span>
           <span>全书目录</span>
         </div>
@@ -37,15 +41,15 @@ export function ContentsPage() {
             <p className="contents-lede">
               这本精读本严格沿《线性代数（第二版）》的五章展开：行列式记录变换的伸缩，矩阵记录变换本身，
               向量空间研究方向与张成，线性方程组把一切落回“解”，相似矩阵与二次型则让变换显出最简单的形状。
-              第一、二章已经完整写成；第三至五章目前只给出真实目录与衔接说明，正文将按同一标准继续编写。
+              第一至三章已经完整写成；第四、五章目前只给出真实目录与衔接说明，正文将按同一标准继续编写。
             </p>
             <div className="contents-hero-actions">
-              <Link to="/chapter/2" className="btn btn--primary btn--large">
+              <Link to="/chapter/3" className="btn btn--primary btn--large">
                 <BookOpen size={17} aria-hidden="true" />
-                打开第二章 · 矩阵
+                打开第三章 · 向量空间
               </Link>
-              <Link to="/" className="btn btn--ghost btn--large">
-                回顾第一章 · 行列式
+              <Link to="/chapter/2" className="btn btn--ghost btn--large">
+                回顾第二章 · 矩阵
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -70,7 +74,7 @@ export function ContentsPage() {
               </div>
               <div>
                 <dt>当前版本</dt>
-                <dd>第一、二章完整版 · 第三至五章目录框架已核对</dd>
+                <dd>第一至三章完整版 · 第四、五章目录框架已核对</dd>
               </div>
             </dl>
             <p className="contents-bookcard-note">
@@ -98,12 +102,21 @@ export function ContentsPage() {
               <span>6 节正文（含 2.2 四个小节、2.5 三个小节）· 9 个交互实验 · 随堂检验 · 五层训练 20 题 · 带计时 100 分综合测试</span>
             </div>
           </div>
+          <div className="contents-status-item contents-status-item--ready">
+            <span className="contents-status-icon">
+              <Sparkles size={15} aria-hidden="true" />
+            </span>
+            <div>
+              <strong>第三章 向量空间 · 已完整编写</strong>
+              <span>5 节正文（含 3.2 四个小节、3.3 两个小节、3.5 两个小节）· 6 个交互实验 · 随堂检验 31 题 · 五层训练 20 题 · 带计时 100 分综合测试</span>
+            </div>
+          </div>
           <div className="contents-status-item">
             <span className="contents-status-icon">
               <CircleDashed size={15} aria-hidden="true" />
             </span>
             <div>
-              <strong>第三至五章 · 目录框架与衔接说明已就位，正文待编写</strong>
+              <strong>第四、五章 · 目录框架与衔接说明已就位，正文待编写</strong>
               <span>只展示真实目录与学习路线，不用空章节凑数。</span>
             </div>
           </div>
@@ -196,9 +209,9 @@ export function ContentsPage() {
               <h3>目录核对</h3>
               <p>
                 五章的章名、节次与小节层级，均按科学出版社公开书目信息中的《线性代数（第二版）》目录整理；
-                第一章的六个节次、第二章的六个节次（含 2.2 的四个小节与 2.5 的三个小节）与原书一致。
-                原书没有单独的“伴随矩阵”一节，本书按真实目录把它作为 §2.3 逆矩阵的核心专题。
-                我们没有引用或改写原书正文、例题与页码，书中的讲解、例子与图均为原创。
+                第一章的六个节次、第二章的六个节次（含 2.2 的四个小节与 2.5 的三个小节）、第三章的五个节次（含 3.2 的四个小节、3.3 的两个小节、3.5 的两个小节）与原书一致。
+                原书没有单独的“伴随矩阵”一节，本书按真实目录把它作为 §2.3 逆矩阵的核心专题；第三章真实目录中的 §3.2.4「正交向量组」也已完整编写。
+                我们没有引用或改写原书正文、例题与页码，书中的讲解、例子与图均为原创；本地没有教材原文，第三章目录依据公开书目与馆藏书目核对，不编造原书定理编号或例题。
               </p>
               <a
                 className="text-link text-link--external"
@@ -213,7 +226,7 @@ export function ContentsPage() {
             <div>
               <h3>期中试卷只作风格参考</h3>
               <p>
-                书中的“考试视角”“五层训练”和“期中风格专项卷”，参考了你提供的湘潭大学计算机学院期中试卷的题型、
+                书中的“考试视角”“五层训练”“期中风格专项卷”与“综合测试”，参考了你提供的湘潭大学计算机学院期中试卷的题型、
                 分值结构与命题习惯，但没有照搬任何一道题。期中卷出现的内容不等于期末考试范围；
                 后续章节的训练也会以实际教学范围为准，不擅自扩张。
               </p>
@@ -226,8 +239,9 @@ export function ContentsPage() {
               <h3>学习顺序建议</h3>
               <p>
                 第一章按“全排列 → 定义 → 性质 → 展开 → 克拉默法则 → 综合”的顺序写；第二章按
-                “概念 → 运算 → 逆与伴随 → 分块 → 秩与初等变换 → 综合”的顺序写。每一节先用问题引入，再给定义和例题，
-                节末用随堂检验收束。建议先读第一章，再进入第二章；如果期中临近，可优先把第二章的可逆、伴随、矩阵方程与秩练熟。
+                “概念 → 运算 → 逆与伴随 → 分块 → 秩与初等变换 → 综合”的顺序写；第三章按
+                “n 维向量 → 线性表示与等价 → 相关/无关 → 正交 → 极大无关组与秩 → 行秩=列秩 → 基/维数/坐标 → 综合”的顺序写。
+                每一节先用问题引入，再给定义和例题，节末用随堂检验收束。建议按第一、二、三章顺序阅读；如果期中临近，可优先把矩阵的逆/伴随/秩与向量组的相关性、秩练熟。
               </p>
               <Link to="/guide#month-plan" className="text-link">
                 看一个月学习路线
@@ -240,14 +254,14 @@ export function ContentsPage() {
         <div className="contents-footer-cta">
           <div>
             <span className="page-kicker">Start reading</span>
-            <p className="contents-footer-title">第一、二章都已就绪：从行列式或矩阵开始都可以。</p>
+            <p className="contents-footer-title">第一至三章都已就绪：从行列式、矩阵到向量空间。</p>
           </div>
           <div className="exam-after-actions">
-            <Link to="/" className="btn btn--ghost btn--large">
-              第一章 · 行列式
+            <Link to="/chapter/2" className="btn btn--ghost btn--large">
+              第二章 · 矩阵
             </Link>
-            <Link to="/chapter/2" className="btn btn--primary btn--large">
-              打开第二章 · 矩阵
+            <Link to="/chapter/3" className="btn btn--primary btn--large">
+              打开第三章 · 向量空间
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>

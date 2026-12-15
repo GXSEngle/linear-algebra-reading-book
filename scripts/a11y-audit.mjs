@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core';
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
-const routes = ['/', '/chapter/2', '/chapter/2/practice', '/chapter/2/exam', '/contents', '/guide', '/practice', '/exam'];
+const routes = ['/', '/chapter/2', '/chapter/2/practice', '/chapter/2/exam', '/chapter/3', '/chapter/3/practice', '/chapter/3/exam', '/contents', '/guide', '/practice', '/exam'];
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 for (const route of routes) {
   await page.goto('http://127.0.0.1:5173' + route, { waitUntil: 'networkidle' });

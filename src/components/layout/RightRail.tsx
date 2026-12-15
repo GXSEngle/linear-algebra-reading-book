@@ -61,7 +61,7 @@ export function RightRail({ chapterId, activeAnchor }: RightRailProps) {
 
   const next = sectionIndex >= 0 ? sections[sectionIndex + 1] : sections[0];
   const prev = sectionIndex > 0 ? sections[sectionIndex - 1] : null;
-  const examLabel = chapterId === 1 ? '期中风格专项卷' : '第二章综合测试';
+  const examLabel = chapterId === 1 ? '期中风格专项卷' : `${chapter.label}综合测试`;
 
   return (
     <aside className="right-rail" aria-label="本页导航与要点">

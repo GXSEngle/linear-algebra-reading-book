@@ -197,6 +197,14 @@ export function ChapterReadingPage({ chapterId }: ChapterReadingPageProps) {
                   </Link>
                 </>
               ) : null}
+              {chapter.id === 2 ? (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <Link to="/chapter/3" className="text-link">
+                    进入第三章：向量空间
+                  </Link>
+                </>
+              ) : null}
             </div>
           </footer>
         </article>

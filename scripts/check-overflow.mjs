@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core';
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
-const routes = ['/', '/chapter/2', '/chapter/2/practice', '/chapter/2/exam', '/contents', '/guide', '/practice', '/exam'];
+const routes = ['/', '/chapter/2', '/chapter/2/practice', '/chapter/2/exam', '/chapter/3', '/chapter/3/practice', '/chapter/3/exam', '/contents', '/guide', '/practice', '/exam'];
 const widths = [360, 390, 768, 1024, 1440];
 for (const width of widths) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });

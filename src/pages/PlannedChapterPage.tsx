@@ -46,7 +46,7 @@ export function PlannedChapterPage() {
             <BookMarked size={17} aria-hidden="true" />
             <p>
               这一页是<strong>真实的目录框架与衔接说明</strong>，不是已经写好的章节。
-              第一、二章已经按同一标准完整写成；第三至五章不会用空段落或凑数内容假装完成。
+              第一至三章已经按同一标准完整写成；第四、五章不会用空段落或凑数内容假装完成。
             </p>
           </div>
         </header>
@@ -78,7 +78,7 @@ export function PlannedChapterPage() {
 
             <section aria-labelledby="planned-bridge-title">
               <div className="planned-section-head planned-section-head--small">
-                <h2 id="planned-bridge-title">它和第一章的关系</h2>
+                <h2 id="planned-bridge-title">与前几章的关系</h2>
               </div>
               <ul className="planned-bridge-list">
                 {chapter.bridge?.map((item) => (
@@ -101,13 +101,13 @@ export function PlannedChapterPage() {
             <div className="planned-cta">
               <span className="planned-cta-kicker">现在可以做什么</span>
               <p>
-                先把第一、二章读扎实。第二章的矩阵运算、逆矩阵、伴随矩阵、秩与初等变换，
-                是后面向量空间、线性方程组和特征值计算的共同语言。
+                先把第一至三章读扎实。第二章的矩阵运算、秩与初等变换，第三章的向量组、基与坐标，
+                是后面线性方程组和特征值计算的共同语言。
               </p>
               <div className="planned-cta-actions">
-                <Link to="/chapter/2" className="btn btn--primary">
+                <Link to="/chapter/3" className="btn btn--primary">
                   <ArrowLeft size={15} aria-hidden="true" />
-                  回到第二章
+                  回到第三章
                 </Link>
                 <Link to="/" className="btn btn--ghost">
                   第一章 · 行列式

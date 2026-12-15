@@ -14,6 +14,12 @@ import { Section3 as Ch2S3 } from './ch2/s3';
 import { Section4 as Ch2S4 } from './ch2/s4';
 import { Section5 as Ch2S5 } from './ch2/s5';
 import { Section6 as Ch2S6 } from './ch2/s6';
+import { ChapterOpener as Ch3Opener } from './ch3/opener';
+import { Section1 as Ch3S1 } from './ch3/s1';
+import { Section2 as Ch3S2 } from './ch3/s2';
+import { Section3 as Ch3S3 } from './ch3/s3';
+import { Section4 as Ch3S4 } from './ch3/s4';
+import { Section5 as Ch3S5 } from './ch3/s5';
 
 export interface ReadingChapterConfig {
   opener: ComponentType;
@@ -83,9 +89,37 @@ export const readingChapters: Record<number, ReadingChapterConfig> = {
     practiceLabel: '进入第二章五层训练',
     examLabel: '第二章综合测试 · 100 分',
     next: {
-      eyebrow: '下一章 · 待编写',
+      eyebrow: '下一章 · 已完整编写',
       linkLabel: '第三章 向量空间：从“一组向量”到“空间的结构”',
       to: '/chapter/3',
+    },
+  },
+  3: {
+    opener: Ch3Opener,
+    sections: {
+      s1: Ch3S1,
+      s2: Ch3S2,
+      s3: Ch3S3,
+      s4: Ch3S4,
+      s5: Ch3S5,
+    },
+    endTitle: '合上这一章之前，问自己六个问题。',
+    endChecks: [
+      '能判断一个向量能否由一组向量线性表示，并说清“向量组等价”的含义；',
+      '能用定义、行列式或行变换判断一组向量线性相关还是线性无关，并求出非零线性关系；',
+      '能求向量组的极大无关组与秩，并解释主元列为什么给出极大无关组；',
+      '能说清并会用“矩阵的行秩 = 列秩 = 矩阵的秩”；',
+      '能判断一组向量是否为基、求子空间的维数，并在不同基下求坐标；',
+      '能用内积判断正交、用施密特方法正交化，并解释正交向量组为什么线性无关。',
+    ],
+    endNote:
+      '如果有一项还不太确定，回到对应小节重做例题或实验，再合上书写一次。接下来用五层训练查漏补缺，再用一次带计时的第三章综合测试检验自己。',
+    practiceLabel: '进入第三章五层训练',
+    examLabel: '第三章综合测试 · 100 分',
+    next: {
+      eyebrow: '下一章 · 待编写',
+      linkLabel: '第四章 线性方程组：从“有没有解”到“解的结构”',
+      to: '/chapter/4',
     },
   },
 };

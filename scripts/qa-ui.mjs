@@ -11,6 +11,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const scripts = [
   'test-quiz.mjs',
   'test-ch2.mjs',
+  'test-ch3.mjs',
+  'test-ch3-quizzes.mjs',
   'test-practice.mjs',
   'test-exam.mjs',
   'test-labs.mjs',

@@ -17,6 +17,7 @@ interface SidebarProps {
 function readingChapterId(pathname: string): number | null {
   if (pathname === '/' || pathname === '/chapter/1') return 1;
   if (pathname === '/chapter/2') return 2;
+  if (pathname === '/chapter/3') return 3;
   return null;
 }
 
@@ -28,7 +29,7 @@ export function Sidebar({ open, onClose, activeAnchor, progress }: SidebarProps)
   const pathChapterId = pathChapterMatch ? Number(pathChapterMatch[1]) : null;
   const activeChapterId =
     currentReadingChapter ??
-    (pathChapterId && pathChapterId <= 2 ? pathChapterId : 1);
+    (pathChapterId && pathChapterId <= 3 ? pathChapterId : 1);
   const percent = Math.round(progress * 100);
   const completedChapters = chapters.filter((chapter) => chapter.status === 'complete');
   const plannedChapters = chapters.filter((chapter) => chapter.status === 'planned');
@@ -163,7 +164,7 @@ export function Sidebar({ open, onClose, activeAnchor, progress }: SidebarProps)
               ) : (
                 <Link to={basePath} className="side-chapter-compact" onClick={onClose}>
                   <span>
-                    {chapter.sections.length} 节 · {chapter.id === 1 ? 8 : 9} 个交互实验
+                    {chapter.sections.length} 节 · {chapter.id === 1 ? 8 : chapter.id === 2 ? 9 : 6} 个交互实验
                   </span>
                   <span>进入本章 →</span>
                 </Link>

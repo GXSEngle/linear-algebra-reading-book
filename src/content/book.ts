@@ -51,7 +51,7 @@ export const bookInfo = {
   title: '线性代数',
   subtitle: '结构、计算与直觉',
   kicker: '交互式精读本',
-  edition: '第一、二章 · 完整阅读版',
+  edition: '第一至三章 · 完整阅读版',
   basis:
     '朱玮、周光明、朱砾、谢清明《线性代数（第二版）》，科学出版社，ISBN 978-7-03-072939-2',
   audience: '大学一年级 · 零基础 · 一个月 · 每天 2–3 小时 · 闭卷考试',
@@ -373,6 +373,89 @@ const ch2Toc: TocItem[] = [
   },
 ];
 
+export const chapter3Sections: SectionMeta[] = [
+  {
+    id: 's1',
+    number: '3.1',
+    navTitle: 'n 维向量空间',
+    title: 'n 维向量空间',
+    english: 'n-Dimensional Vector Spaces',
+    anchor: 'sec-3-1',
+    readingMinutes: 10,
+    keyConcepts: ['n 维向量', '线性运算', 'R^n', '运算律', '向量空间'],
+    formulas: [
+      { label: 'n 维向量', tex: String.raw`\boldsymbol{\alpha}=(a_1,a_2,\dots,a_n)^{\mathrm T}` },
+      { label: '线性运算', tex: String.raw`k\boldsymbol{\alpha}+l\boldsymbol{\beta}=(ka_1+lb_1,\dots,ka_n+lb_n)^{\mathrm T}` },
+    ],
+    examFocus: '向量相等求参数；线性运算的逐分量计算；用向量表示实际数据；判断运算是否有意义与所属 R^n。',
+  },
+  {
+    id: 's2',
+    number: '3.2',
+    navTitle: '向量组的线性相关性',
+    title: '向量组的线性相关性',
+    english: 'Linear Dependence of Vector Groups',
+    anchor: 'sec-3-2',
+    readingMinutes: 32,
+    keyConcepts: ['线性组合与线性表示', '向量组等价', '线性相关与线性无关', '秩判定法', '正交向量组'],
+    formulas: [
+      { label: '线性表示', tex: String.raw`\boldsymbol{\beta}=k_1\boldsymbol{\alpha}_1+\cdots+k_m\boldsymbol{\alpha}_m` },
+      { label: '线性相关', tex: String.raw`k_1\boldsymbol{\alpha}_1+\cdots+k_m\boldsymbol{\alpha}_m=\boldsymbol{0}\quad(k_i\text{ 不全为 }0)` },
+      { label: '相关性判定', tex: String.raw`\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_m\text{ 相关}\iff r(\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_m)<m` },
+      { label: '正交化', tex: String.raw`\boldsymbol{\beta}_2=\boldsymbol{\alpha}_2-\frac{(\boldsymbol{\alpha}_2,\boldsymbol{\beta}_1)}{(\boldsymbol{\beta}_1,\boldsymbol{\beta}_1)}\boldsymbol{\beta}_1` },
+    ],
+    examFocus: '线性表示与等价；用定义/行列式/行变换判断相关与无关；含参数讨论；求非零线性关系；正交化与正交组无关。',
+  },
+  {
+    id: 's3',
+    number: '3.3',
+    navTitle: '向量组的秩',
+    title: '向量组的秩',
+    english: 'Rank of Vector Groups',
+    anchor: 'sec-3-3',
+    readingMinutes: 24,
+    keyConcepts: ['极大无关组', '向量组的秩', '行秩与列秩', '主元列', '行秩 = 列秩'],
+    formulas: [
+      { label: '极大无关组', tex: String.raw`\boldsymbol{\alpha}_{i_1},\dots,\boldsymbol{\alpha}_{i_r}\ \text{无关，且原组可由它们表示}` },
+      { label: '行秩 = 列秩', tex: String.raw`r_{\text{行}}(A)=r_{\text{列}}(A)=r(A)` },
+      { label: '向量组的秩', tex: String.raw`r(\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_m)=r(A),\quad A=(\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_m)` },
+    ],
+    examFocus: '求极大无关组并表示其余向量；行秩与列秩的计算；含参数向量组的秩；用秩证明等价/表示关系。',
+  },
+  {
+    id: 's4',
+    number: '3.4',
+    navTitle: '向量空间的基、维数与坐标',
+    title: '向量空间的基、维数与坐标',
+    english: 'Basis, Dimension and Coordinates',
+    anchor: 'sec-3-4',
+    readingMinutes: 18,
+    keyConcepts: ['向量空间与子空间', '基', '维数', '坐标', '标准基', '正交基'],
+    formulas: [
+      { label: '基', tex: String.raw`\boldsymbol{\varepsilon}_1,\dots,\boldsymbol{\varepsilon}_n\ \text{线性无关且生成 }V` },
+      { label: '坐标', tex: String.raw`\boldsymbol{\alpha}=x_1\boldsymbol{\varepsilon}_1+\cdots+x_n\boldsymbol{\varepsilon}_n` },
+      { label: '维数 = 秩', tex: String.raw`\dim L(\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_m)=r(\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_m)` },
+      { label: '正交基坐标', tex: String.raw`x_i=\frac{(\boldsymbol{\alpha},\boldsymbol{\varepsilon}_i)}{(\boldsymbol{\varepsilon}_i,\boldsymbol{\varepsilon}_i)}` },
+    ],
+    examFocus: '判断基并求维数；求由向量组生成的子空间的基；在标准基/非标准基/正交基下求坐标；含参数基的讨论。',
+  },
+  {
+    id: 's5',
+    number: '3.5',
+    navTitle: '内容概要与典型例题分析',
+    title: '内容概要与典型例题分析',
+    english: 'Chapter Synthesis & Worked Exam Problems',
+    anchor: 'sec-3-5',
+    readingMinutes: 18,
+    keyConcepts: ['知识网络', '方法选择', '综合例题', '步骤规范', '失分点'],
+    formulas: [
+      { label: '相关 ⇔ 有非零关系', tex: String.raw`\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_m\text{ 相关}\iff \exists\,c\ne\boldsymbol{0},\ \sum c_i\boldsymbol{\alpha}_i=\boldsymbol{0}` },
+      { label: '基与坐标', tex: String.raw`\boldsymbol{\alpha}=(\boldsymbol{\varepsilon}_1,\dots,\boldsymbol{\varepsilon}_n)\boldsymbol{x},\quad \boldsymbol{x}\text{ 唯一}` },
+    ],
+    examFocus: '含参数相关/无关讨论；表示与等价证明；求秩与极大无关组；基/维数/坐标；正交化；综合步骤分。',
+  },
+];
+
 export const chapters: ChapterMeta[] = [
   {
     id: 1,
@@ -416,24 +499,19 @@ export const chapters: ChapterMeta[] = [
     label: '第三章',
     title: '向量空间',
     english: 'Vector Spaces',
-    status: 'planned',
-    statusLabel: '待编写',
+    status: 'complete',
+    statusLabel: '已完整编写',
     blurb:
       '把“方向”和“伸缩”从箭头中抽象出来：什么时候一组向量能撑起整个空间？什么时候其中一个只是其余向量的组合？',
     bridge: [
-      '第一章行列式为零，会在这里获得新的解释：某组向量线性相关，或某个变换把空间“压扁”了。',
-      '矩阵的秩将统一“行秩 = 列秩”，并为线性方程组的解的结构服务。',
+      '第一章行列式为零，在这里获得新的解释：一组向量线性相关，或一个方阵把空间“压扁”了。',
+      '第二章用子式定义的矩阵秩，在这里统一为“行秩 = 列秩”，并成为基、维数与坐标的计算工具。',
     ],
     questions: [
       '一组向量“线性相关”在几何上到底是什么意思？',
       '什么是极大无关组？向量组的秩与矩阵的秩为什么是同一件事？',
       '基、维数与坐标：为什么同一组向量换一组基，坐标会变？',
       '正交向量组有什么好处？如何把一组向量正交化？',
-    ],
-    plan: [
-      '用二维、三维图示呈现线性组合、张成空间与线性相关。',
-      '设计向量拖拽器，实时观察线性组合与张成空间的变化。',
-      '把秩与方程组解的判定提前埋下伏笔，与第四章互相呼应。',
     ],
     toc: [
       { number: '3.1', title: 'n 维向量空间' },
@@ -465,7 +543,7 @@ export const chapters: ChapterMeta[] = [
         ],
       },
     ],
-    sections: [],
+    sections: chapter3Sections,
   },
   {
     id: 4,
@@ -598,7 +676,7 @@ export function getChapterSections(chapterId: number): SectionMeta[] {
 }
 
 export const sectionByAnchor: Record<string, SectionMeta> = Object.fromEntries(
-  [...chapter1Sections, ...chapter2Sections].map((section) => [section.anchor, section]),
+  [...chapter1Sections, ...chapter2Sections, ...chapter3Sections].map((section) => [section.anchor, section]),
 );
 
 export const chapter1Opening = {
@@ -619,9 +697,19 @@ export const chapter2Opening = {
   keyConcepts: ['矩阵与变换', '行乘列', '逆矩阵与伴随', '秩与初等变换'],
 };
 
+export const chapter3Opening = {
+  id: 'opener',
+  anchor: 'opener',
+  navTitle: '本章导读',
+  title: '向量空间',
+  readingMinutes: 12,
+  keyConcepts: ['线性组合与表示', '线性相关', '极大无关组与秩', '基、维数与坐标', '正交向量组'],
+};
+
 export function getChapterOpening(chapterId: number) {
   if (chapterId === 1) return chapter1Opening;
   if (chapterId === 2) return chapter2Opening;
+  if (chapterId === 3) return chapter3Opening;
   return null;
 }
 

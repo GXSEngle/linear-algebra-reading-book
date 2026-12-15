@@ -5,6 +5,8 @@ import { ReadingProvider, useReading } from '@/components/layout/ReadingContext'
 import { Sidebar } from '@/components/layout/Sidebar';
 import { Chapter2ExamPage } from '@/pages/Chapter2ExamPage';
 import { Chapter2PracticePage } from '@/pages/Chapter2PracticePage';
+import { Chapter3ExamPage } from '@/pages/Chapter3ExamPage';
+import { Chapter3PracticePage } from '@/pages/Chapter3PracticePage';
 import { ChapterReadingPage } from '@/pages/ChapterReadingPage';
 import { ContentsPage } from '@/pages/ContentsPage';
 import { ExamPage } from '@/pages/ExamPage';
@@ -20,7 +22,8 @@ function AppShell() {
   const onReading =
     location.pathname === '/' ||
     location.pathname === '/chapter/1' ||
-    location.pathname === '/chapter/2';
+    location.pathname === '/chapter/2' ||
+    location.pathname === '/chapter/3';
 
   useEffect(() => {
     setMobileOpen(false);
@@ -68,6 +71,9 @@ function AppShell() {
           <Route path="/chapter/2" element={<ChapterReadingPage chapterId={2} />} />
           <Route path="/chapter/2/practice" element={<Chapter2PracticePage />} />
           <Route path="/chapter/2/exam" element={<Chapter2ExamPage />} />
+          <Route path="/chapter/3" element={<ChapterReadingPage chapterId={3} />} />
+          <Route path="/chapter/3/practice" element={<Chapter3PracticePage />} />
+          <Route path="/chapter/3/exam" element={<Chapter3ExamPage />} />
           <Route path="/chapter/:chapterId" element={<PlannedChapterPage />} />
           <Route path="/contents" element={<ContentsPage />} />
           <Route path="/guide" element={<GuidePage />} />

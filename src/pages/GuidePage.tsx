@@ -130,6 +130,10 @@ export function GuidePage() {
     <div className="standard-page guide-page">
       <div className="page-inner">
         <div className="page-topline">
+          <Link to="/chapter/3" className="page-topline-link">
+            第三章 · 向量空间
+          </Link>
+          <span aria-hidden="true">/</span>
           <Link to="/chapter/2" className="page-topline-link">
             第二章 · 矩阵
           </Link>
@@ -177,10 +181,11 @@ export function GuidePage() {
           <div className="guide-section-head">
             <span className="guide-section-no">01</span>
             <div>
-              <h2 id="month-plan-title">一个月路线：先把前两章读“透”，再向前推进</h2>
+              <h2 id="month-plan-title">一个月路线：先把前三章读“透”，再向前推进</h2>
               <p className="guide-section-lede">
-                第一周把第一章读透、算熟、测一遍；第二周把第二章矩阵读透、算熟，并完成带计时的综合测试。
-                第三、四周按原书顺序推进；当前第三至五章正文尚未编写，路线先给出，等它们上线后可以沿用同一节奏。
+                第一周把第一章读透、算熟、测一遍；第二周把第二章矩阵读透、算熟，并完成带计时的综合测试；
+                第三周把第三章向量空间读透，重点是“相关/无关、秩、极大无关组、基与坐标”。第四周按原书顺序推进；
+                当前第四、五章正文尚未编写，路线先给出，等它们上线后可以沿用同一节奏。
               </p>
             </div>
           </div>
@@ -188,7 +193,7 @@ export function GuidePage() {
           <div className="plan-note">
             <strong>如果你的期中考试临近：</strong>
             先完成第一周与第二周（第一章 + 第二章，均已完整编写）。这份期中卷里矩阵相关分值很高，不要为了赶第三章而跳过矩阵。
-            期中之后再按第三、四周推进，准备期末综合。
+            第三周再进入向量空间；期中之后再按第四周推进，准备期末综合。
           </div>
 
           <div className="week-block">
@@ -268,16 +273,31 @@ export function GuidePage() {
             <article className="week-card">
               <div className="week-card-head">
                 <span className="week-badge">Week 3</span>
-                <span className="week-card-state">第三、四章待编写</span>
+                <span className="week-card-state">已完整编写</span>
               </div>
-              <h3>向量空间与线性方程组 · 把“相关”与“解”说清楚</h3>
-              <p className="week-card-aim">目标：会用秩判断解的情况，会写通解。</p>
+              <h3>向量空间 · 把“一组向量”看成“一个空间”</h3>
+              <p className="week-card-aim">目标：相关/无关、秩、极大无关组、基与坐标能判断、能计算、能写步骤。</p>
               <ul>
-                <li>第 15–17 天：n 维向量、线性表示、线性相关、极大无关组、秩与基。</li>
-                <li>第 18 天：正交向量组、向量空间基与坐标；阶段复盘。</li>
-                <li>第 19–21 天：高斯消元法、齐次与非齐次方程组；通解的标准写法。</li>
-                <li>每天保留 30 分钟，合上书画一个“解的结构”判断流程。</li>
+                <li>第 15 天：§3.1 n 维向量与线性运算；§3.2.1 线性表示与等价 + 实验 3.1。</li>
+                <li>第 16 天：§3.2.2 相关与无关；§3.2.3 相关性判定 + 实验 3.2；完成随堂检验。</li>
+                <li>第 17 天：§3.2.4 正交向量组 + 实验 3.3；内积、夹角、施密特正交化。</li>
+                <li>第 18 天：§3.3 极大无关组与秩、行秩 = 列秩 + 实验 3.4–3.5；按列排矩阵、读主元列。</li>
+                <li>第 19 天：§3.4 基、维数与坐标 + 实验 3.6；同一向量在不同基下的坐标。</li>
+                <li>第 20 天：§3.5 综合例题；五层训练 L1–L3。</li>
+                <li>第 21 天：五层训练 L4–L5；第三章综合测试（限时 120 分钟）；前两章错题回炉。</li>
               </ul>
+              <div className="week-links">
+                <Link to="/chapter/3" className="btn btn--primary">
+                  打开第三章
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+                <Link to="/chapter/3/practice" className="btn btn--ghost">
+                  五层训练
+                </Link>
+                <Link to="/chapter/3/exam" className="btn btn--ghost">
+                  综合测试
+                </Link>
+              </div>
             </article>
             <article className="week-card">
               <div className="week-card-head">
@@ -396,6 +416,11 @@ export function GuidePage() {
                     <td>伴随矩阵、可逆判定、秩、矩阵方程、矩阵幂</td>
                     <td>第二章 §2.2–§2.5（已完整编写）</td>
                     <td>实验 2.3–2.9；例题 2.10–2.36；五层训练 L1–L5；第二章综合测试</td>
+                  </tr>
+                  <tr>
+                    <td>向量组的线性相关、秩、极大无关组、基与坐标</td>
+                    <td>第三章 §3.2–§3.4（已完整编写）</td>
+                    <td>实验 3.1–3.6；例题 3.6–3.29；五层训练 L1–L5；第三章综合测试</td>
                   </tr>
                   <tr>
                     <td>特征值、对角化、二次型</td>
@@ -533,7 +558,7 @@ export function GuidePage() {
             <div>
               <h2 id="status-title">完成度与边界：我们做了什么，没做什么</h2>
               <p className="guide-section-lede">
-                第一、二章已经完整编写；第三至五章目前只给出真实目录与衔接说明。下面是当前可用的内容与明确的缺口。
+                第一至三章已经完整编写；第四、五章目前只给出真实目录与衔接说明。下面是当前可用的内容与明确的缺口。
               </p>
             </div>
           </div>
@@ -568,16 +593,33 @@ export function GuidePage() {
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>
+            <div className="status-card status-card--done">
+              <div className="status-card-head">
+                <span className="status-dot status-dot--done" aria-hidden="true" />
+                <h3>第三章 向量空间 · 已完整编写</h3>
+              </div>
+              <ul>
+                <li>§3.1–§3.5 正文，严格对齐原书第三章节次（含 3.2 四个小节、3.3 两个小节、3.5 两个小节）；</li>
+                <li>6 个交互实验：线性组合、线性相关性、正交化、向量组秩、极大无关组、基与坐标；</li>
+                <li>36 道原创例题、31 道随堂检验，覆盖相关/无关、表示、秩、基与坐标、正交化；</li>
+                <li>五层训练 20 题（17 自动 + 3 书面）；带计时、自动判分与步骤自评的 100 分综合测试；</li>
+                <li>章首知识地图、方法决策图与 §3.5 综合例题。</li>
+              </ul>
+              <Link to="/chapter/3" className="text-link">
+                打开第三章
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
             <div className="status-card">
               <div className="status-card-head">
                 <span className="status-dot" aria-hidden="true" />
-                <h3>第三至五章 · 尚未编写正文</h3>
+                <h3>第四、五章 · 尚未编写正文</h3>
               </div>
               <ul>
-                <li>已核对并展示五章真实目录与节次框架；</li>
-                <li>已给出第三至五章与前面内容的衔接、将回答的问题与编写计划；</li>
+                <li>已核对并展示四、五章真实目录与节次框架；</li>
+                <li>已给出第四、五章与前面内容的衔接、将回答的问题与编写计划；</li>
                 <li>尚未编写正文、例题、实验与习题——不会用空洞章节充数；</li>
-                <li>第三章将优先补齐向量空间、线性相关、秩与基；随后是线性方程组与相似/二次型。</li>
+                <li>第四章将补齐高斯消元、齐次/非齐次线性方程组与解的结构；第五章是特征值、相似与二次型。</li>
               </ul>
               <Link to="/contents" className="text-link">
                 查看全书五章目录
@@ -588,14 +630,14 @@ export function GuidePage() {
           <div className="guide-final">
             <div>
               <span className="page-kicker">Now begin</span>
-              <p className="guide-final-title">第二章已经就绪：从 §2.1 开始，或回到 §1.1 复习。</p>
+              <p className="guide-final-title">第三章已经就绪：从 §3.1 开始，或回到前两章的错题。</p>
             </div>
             <div className="exam-after-actions">
-              <Link to="/" className="btn btn--ghost btn--large">
-                第一章 · 行列式
+              <Link to="/chapter/2" className="btn btn--ghost btn--large">
+                第二章 · 矩阵
               </Link>
-              <Link to="/chapter/2" className="btn btn--primary btn--large">
-                开始第二章 · 矩阵
+              <Link to="/chapter/3" className="btn btn--primary btn--large">
+                开始第三章 · 向量空间
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </div>

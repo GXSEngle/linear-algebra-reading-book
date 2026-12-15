@@ -154,3 +154,14 @@ node scripts/test-ch3-quizzes.mjs  # 31 道随堂题逐题真实作答
 node scripts/qa-ui.mjs             # 第一至三章全部浏览器 QA
 pnpm build
 ```
+
+## 9. 线上部署验证（2026-12-15）
+
+- 提交 `8af486f`（`feat: complete chapter 3 (vector spaces) with 6 labs, practice, timed test and QA`）已推送到 GitHub `main`，Netlify 由 GitHub 自动部署。
+- 线上站点：<https://engggle-xxds.netlify.app>
+  - `/chapter/3`：标题“第三章 · 向量空间”，h1“向量空间”，5 个 section、6 个实验、36 道例题，0 KaTeX error；
+  - `/chapter/3/practice`：五层训练页面正常加载；
+  - `/chapter/3/exam`：直接刷新该深链，18 道题全部渲染（SPA 回退生效）；
+  - `/chapter/2`：6 节、9 个实验、43 道例题，未受第三章改动影响；
+  - `/`：6 节、8 个实验，第一章回归正常。
+- 本地最终验证：`npx tsc --noEmit` 通过；`pnpm test` **173 / 173**；`pnpm build` 成功；`node scripts/qa-ui.mjs` 全部 8 个浏览器 QA 脚本通过（含第三章 31/31 随堂题、整卷 100/100、6 个实验核心交互、360/390px 无页面溢出）；第一、二章回归通过。

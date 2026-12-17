@@ -1,3 +1,5 @@
+import { ChapterStudy, PracticeLevels } from '@/pages/ChapterStudy';
+import { QuestionView } from '@/components/quiz/QuestionView';
 import { useState } from 'react';
 import { parseMatrix, q } from '@/lib/systems';
 import { validateDiagonalization } from './math';
@@ -86,11 +88,28 @@ export function S5(){return <>
 {worked('例 5.8','从方程组到规范形','A 实对称且特征值是 0、−2、5。解释齐次组、标准形与规范形的关系。',<p>Ax=0 的解空间是零特征值对应的一维空间。正交变换给出 −2u²+5v²，再分别缩放得到 −s²+t²。因此秩为2，正负惯性指数各1，型不定。缩放后对角系数不再等于原特征值。</p>)}
 <p><M>{T`\det(\lambda I-A)=0`}</M> 从第一章算行列式，<M>{T`(A-\lambda I)v=0`}</M> 用第四章求解，第三章解释特征基。第二章的矩阵乘法则负责验证 AP=PD 或 QᵀAQ=D。</p><Drill section={4}/><p><Link to="/finale">进入终章 · 全书复习与期末实战</Link></p></>;}
 
-export function Chapter5Practice(){return <article className="reading-shell reading-article"><h1>第五章练习</h1>{practice.map((_,i)=><section key={i}><h2>§5.{i+1}</h2><Drill section={i}/></section>)}</article>;}
+export function Chapter5Practice(){
+  const questions=practice.flat();
+  return <ChapterStudy chapter={5} count={questions.length}
+    introduction="先辨认特征值与正交条件，再从矩阵运算走到配方、惯性和参数判定。以下按方法重排随堂题。">
+    <PracticeLevels groups={[[0,5,9],[4,6,8],[1,2,3],[7,11,13],[10,12,14]]}
+      strategies={['从三角阵、正交阵与标准形读出结论。','分别练习乘方、交叉项与配方。','沿同一特征方向研究多项式与逆矩阵。','把秩与正负性联系到对角形。','说明严格边界、重根维数和非零平方项的依据。']}
+      render={(index,number,total,layer)=>{
+        const [prompt,answer,explanation]=questions[index];
+        return <QuestionView key={index} number={number} total={total}
+          question={{type:'numeric',id:'five-practice-'+index,layer,prompt,answer,explanation}}/>;
+      }}/>
+  </ChapterStudy>;
+}
+
 export function Chapter5Exam(){
   const questions:ExamQuestion[]=practice.map((group,i)=>{
     const [prompt,answer,explanation]=group[1];
     return {id:`ch5-${i}`,type:'fill',points:20,topic:`§5.${i+1}`,prompt,fields:[{id:'answer',kind:'numeric',points:20,answer}],explanation};
   });
-  return <div className="standard-page exam-page"><div className="page-inner"><header className="exam-hero"><h1 className="exam-title">第五章 · 章节诊断</h1></header><TimedExam data={{title:'第五章 · 章节诊断',durationMinutes:25,totalPoints:100,parts:[{id:'core',label:'一',title:'核心计算',questions}]}}/></div></div>;
+  return <ChapterStudy chapter={5} count={5} minutes={25}
+    introduction="从五层训练中选取五道核心计算题，闭卷复测特征值性质、矩阵乘方、二次型的秩与正定性。">
+    <TimedExam data={{title:'第五章 · 综合测试',durationMinutes:25,totalPoints:100,
+      parts:[{id:'core',label:'一',title:'核心计算',questions}]}}/>
+  </ChapterStudy>;
 }

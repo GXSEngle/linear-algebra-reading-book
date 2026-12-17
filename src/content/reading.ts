@@ -44,7 +44,7 @@ export const readingChapters: Record<number, ReadingChapterConfig> = {
     endTitle:'把新坐标选对，把条件写全。',
     endChecks:['能用齐次方程求特征空间','能说明相似与合同的区别','能验证正交对角化','能识别正定与退化边界'],
     endNote:'先完成章节诊断，再做全书复习。',
-    practiceLabel:'第五章练习',examLabel:'第五章章节诊断',
+    practiceLabel:'第五章五层训练',examLabel:'第五章综合测试',
     next:{eyebrow:'全书复习',linkLabel:'终章 · 从理解到掌握',to:'/finale'}
   },
   4: {
@@ -52,7 +52,7 @@ export const readingChapters: Record<number, ReadingChapterConfig> = {
     endTitle:'把四个问题连成一个完整答案。',
     endChecks:['能用两个秩判断是否相容；','能解释主变量与自由变量；','能求并验证基础解系；','能用特解加齐次通解写出全部解；','能完整讨论参数特殊值。'],
     endNote:'用纸笔重做消元，检查每个方向，最后进行100分学习诊断。',
-    practiceLabel:'第四章分层训练', examLabel:'第四章学习诊断 · 100分', next:{eyebrow:'下一章',linkLabel:'第五章 · 相似矩阵与二次型',to:'/chapter/5'}
+    practiceLabel:'第四章五层训练', examLabel:'第四章综合测试 · 100分', next:{eyebrow:'下一章',linkLabel:'第五章 · 相似矩阵与二次型',to:'/chapter/5'}
   },
   1: {
     opener: Ch1Opener,

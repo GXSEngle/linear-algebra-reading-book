@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, CircleDashed, ExternalLink, Sparkles } from 'lucide-react';
 import { TocList } from '@/components/textbook/TocList';
-import { bookInfo, chapters } from '@/content/book';
+import { bookInfo, chapters, getChapterBasePath } from '@/content/book';
 
 export function ContentsPage() {
   useEffect(() => {
@@ -13,24 +13,19 @@ export function ContentsPage() {
     <div className="standard-page contents-page">
       <div className="page-inner page-inner--wide">
         <div className="page-topline">
-          <Link to="/" className="page-topline-link">
-            第一章 · 行列式
-          </Link>
-          <span aria-hidden="true">·</span>
-          <Link to="/chapter/2" className="page-topline-link">
-            第二章 · 矩阵
-          </Link>
-          <span aria-hidden="true">·</span>
-          <Link to="/chapter/3" className="page-topline-link">
-            第三章 · 向量空间
-          </Link>
+          {chapters.map(chapter => (
+            <Link key={chapter.id} to={getChapterBasePath(chapter.id)} className="page-topline-link">
+              {chapter.label} · {chapter.title}
+            </Link>
+          ))}
+          <Link to="/finale" className="page-topline-link">终章 · 全书回顾</Link>
           <span aria-hidden="true">/</span>
           <span>全书目录</span>
         </div>
 
         <header className="contents-hero">
           <div className="contents-hero-copy">
-            <span className="page-kicker">Contents · 五章框架</span>
+            <span className="page-kicker">Contents · 五章与终章</span>
             <h1 className="contents-title">
               五章，
               <br />
@@ -44,12 +39,12 @@ export function ContentsPage() {
               五个章节均可阅读。终章汇集知识大纲、公式、易错点和两套期末模拟。
             </p>
             <div className="contents-hero-actions">
-              <Link to="/chapter/3" className="btn btn--primary btn--large">
+              <Link to="/finale" className="btn btn--primary btn--large">
                 <BookOpen size={17} aria-hidden="true" />
-                打开第三章 · 向量空间
+                进入终章 · 全书回顾
               </Link>
-              <Link to="/chapter/2" className="btn btn--ghost btn--large">
-                回顾第二章 · 矩阵
+              <Link to="/" className="btn btn--ghost btn--large">
+                从第一章开始
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -111,15 +106,16 @@ export function ContentsPage() {
               <span>5 节正文（含 3.2 四个小节、3.3 两个小节、3.5 两个小节）· 6 个交互实验 · 随堂检验 31 题 · 五层训练 20 题 · 带计时 100 分综合测试</span>
             </div>
           </div>
-          <div className="contents-status-item">
-            <span className="contents-status-icon">
-              <CircleDashed size={15} aria-hidden="true" />
-            </span>
-            <div>
-              <strong>第四、五章 · 方程组、相似矩阵与二次型</strong>
-              <span>第五章包括五节正文、三个实验和章节诊断。</span>
-            </div>
-          </div>
+          {[
+            ['第四章 线性方程组', '5 节正文 · 6 个交互实验 · 五层训练 20 题 · 100 分综合测试', '/chapter/4'],
+            ['第五章 相似矩阵与二次型', '5 节正文 · 3 个交互实验 · 五层训练 15 题 · 带计时 100 分综合测试', '/chapter/5'],
+            ['终章 从理解到掌握', '全书知识地图 · 28 项复习索引 · 公式速查 · 期末模拟试卷 A、B', '/finale'],
+          ].map(([title,description,to]) => (
+            <Link className="contents-status-item contents-status-item--ready" key={to} to={to}>
+              <span className="contents-status-icon"><Sparkles size={15} aria-hidden="true"/></span>
+              <div><strong>{title} · 已开放</strong><span>{description}</span></div>
+            </Link>
+          ))}
         </div>
 
         <div className="contents-list">
@@ -254,14 +250,14 @@ export function ContentsPage() {
         <div className="contents-footer-cta">
           <div>
             <span className="page-kicker">Start reading</span>
-            <p className="contents-footer-title">从终章开始全书复习与期末实战。 <Link to="/finale">打开终章</Link></p>
+            <p className="contents-footer-title">从终章开始全书复习与期末实战。</p>
           </div>
           <div className="exam-after-actions">
-            <Link to="/chapter/2" className="btn btn--ghost btn--large">
-              第二章 · 矩阵
+            <Link to="/" className="btn btn--ghost btn--large">
+              第一章 · 行列式
             </Link>
-            <Link to="/chapter/3" className="btn btn--primary btn--large">
-              打开第三章 · 向量空间
+            <Link to="/finale" className="btn btn--primary btn--large">
+              进入终章 · 全书回顾
               <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>

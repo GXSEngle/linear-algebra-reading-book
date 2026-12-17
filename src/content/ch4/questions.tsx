@@ -1,3 +1,5 @@
+import { ChapterStudy, PracticeLevels } from '@/pages/ChapterStudy';
+import { QuestionView } from '@/components/quiz/QuestionView';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { q, parseMatrix, gradeBasis, gradeGeneral, satisfies } from '@/lib/systems';
@@ -25,9 +27,26 @@ export const tasks:Task[]=[
 {topic:5,level:'综合',prompt:'A有3列且r(A)=2，b在列空间中。通解需要几个独立的方向参数？',answer:'1',hint:'先用列空间判断相容，再用秩求自由度。',explanation:'b可由列向量线性表示，所以相容；3−2=1个自由参数。'},
 ];
 export function checkTask(task:Task,raw:string){try{if(task.type==='proof')return false;if(task.type==='basis')return gradeBasis(parseMatrix(task.matrix!),raw.trim()==='[]'?[]:parseMatrix(raw));if(task.type==='general'){const v=parseMatrix(raw);return gradeGeneral(parseMatrix(task.matrix!),v[0],v.slice(1));}if(task.type==='vector'){const v=parseMatrix(raw);return v.length===1&&satisfies(parseMatrix(task.matrix!),v[0]);}return q(raw).sub(q(task.answer)).zero;}catch{return false;}}
-export function TaskView({task,index,onGrade,exam=false}:{task:Task;index:number;onGrade?:(score:boolean)=>void;exam?:boolean}){const [raw,setRaw]=useState(''),[done,setDone]=useState(false),[correct,setCorrect]=useState(false),[hint,setHint]=useState(false);return <section className="ch4-question"><p><strong>{index+1}. {task.prompt}</strong> <small>〔{task.level}〕</small></p>{task.options?task.options.map((o,i)=><label key={o}><input type="radio" name={`q${index}`} checked={raw===String(i)} onChange={()=>{setRaw(String(i));setDone(false);onGrade?.(false);}}/>{o}</label>):<textarea aria-label={`第${index+1}题答案`} value={raw} onChange={e=>{setRaw(e.target.value);setDone(false);onGrade?.(false);}}/>}<div className="sys-actions"><button onClick={()=>{setDone(true);const c=checkTask(task,raw);setCorrect(c);if(task.type!=='proof')onGrade?.(c);}}>提交{task.type==='proof'?'并自查':''}</button><button onClick={()=>{setRaw('');setDone(false);setHint(false);onGrade?.(false);}}>重新作答</button>{!exam&&<button onClick={()=>setHint(!hint)}>查看提示</button>}</div>{hint&&<p>{task.hint}</p>}{done&&<div aria-live="polite"><p>{task.type==='proof'?'本题不自动评分。请对照证明自查。':correct?'回答正确。':'尚未正确，请检查维数、条件或计算。'}</p><details><summary>关键步骤解析</summary><p>{task.explanation}</p></details><Link to={`/chapter/4#sec-4-${task.topic}`}>复习 §4.{task.topic}</Link></div>}</section>;}
+export function TaskView({task,index,onGrade,exam=false}:{task:Task;index:number;onGrade?:(score:boolean)=>void;exam?:boolean}){const [raw,setRaw]=useState(''),[done,setDone]=useState(false),[correct,setCorrect]=useState(false),[hint,setHint]=useState(false);return <section className={exam?"ch4-question te-question":"ch4-question"}><p><strong>{index+1}. {task.prompt}</strong> <small>〔{task.level}〕</small></p>{task.options?task.options.map((o,i)=><label key={o}><input type="radio" name={`q${index}`} checked={raw===String(i)} onChange={()=>{setRaw(String(i));setDone(false);onGrade?.(false);}}/>{o}</label>):<textarea aria-label={`第${index+1}题答案`} value={raw} onChange={e=>{setRaw(e.target.value);setDone(false);onGrade?.(false);}}/>}<div className="sys-actions"><button onClick={()=>{setDone(true);const c=checkTask(task,raw);setCorrect(c);if(task.type!=='proof')onGrade?.(c);}}>提交{task.type==='proof'?'并自查':''}</button><button onClick={()=>{setRaw('');setDone(false);setHint(false);onGrade?.(false);}}>重新作答</button>{!exam&&<button onClick={()=>setHint(!hint)}>查看提示</button>}</div>{hint&&<p>{task.hint}</p>}{done&&<div aria-live="polite"><p>{task.type==='proof'?'本题不自动评分。请对照证明自查。':correct?'回答正确。':'尚未正确，请检查维数、条件或计算。'}</p><details><summary>关键步骤解析</summary><p>{task.explanation}</p></details><Link to={`/chapter/4#sec-4-${task.topic}`}>复习 §4.{task.topic}</Link></div>}</section>;}
 export function SectionTasks({topic}:{topic:number}){return <><h3>停下来，自己试一试</h3><p>向量用逗号分量；多个向量分行。通解输入“特解 + 一组独立方向”，首行为特解；支持等价分数和不同基。零维基础解系填 []。</p>{tasks.filter(t=>t.topic===topic).map((t,i)=><TaskView key={i} task={t} index={(topic-1)*4+i}/>)}</>;}
-export function Chapter4Practice(){return <div className="reading-shell"><article className="reading-article"><h1>第四章 · 分层训练</h1><p>20道原创题：基础8、提高8、综合4。与正文随堂题为同一题库，适合集中复练。</p>{[1,2,3,4,5].map(t=><SectionTasks key={t} topic={t}/>)}</article></div>;}
+export function Chapter4Practice(){
+  return <ChapterStudy chapter={4} count={tasks.length}
+    introduction="从判定解的类型开始，练习消元、基础解系、通解与投入产出模型。五层按解题方法重排随堂题。">
+    <div className="exam-paper-instructions">向量用逗号分量，多个向量分行。通解首行写特解，后续各行写齐次基础解系。</div>
+    <PracticeLevels groups={[[0,5,8,13],[1,4,12,16],[3,10,14,18],[2,6,9,17],[7,11,15,19]]}
+      strategies={['辨清增广列、零解与最终需求。','由方程和维数完成直接计算。','用秩、线性组合与平衡方程判断。','独立写出消元过程与参数分支。','用反例、证明与维数检查结论的条件。']}
+      render={(index,number,total,layer)=>{
+        const t=tasks[index];
+        const base={id:'four-practice-'+index,layer,prompt:t.prompt,explanation:t.explanation};
+        if(t.type) return <div className="question-view" key={index}>
+          <TaskView task={t} index={number-1}/>
+        </div>;
+        return <QuestionView key={index} number={number} total={total} question={t.options?
+          {...base,type:'single',options:t.options,correct:Number(t.answer)}:
+          {...base,type:'numeric',answer:Number(t.answer)}}/>;
+      }}/>
+  </ChapterStudy>;
+}
 // 10 × 10 points: four basic, four intermediate, two advanced.
 export const examTasks:Task[]=[
 {topic:1,level:'基础',prompt:'判断：对增广矩阵交换两列后，可以直接按原未知数顺序读取同一个解集。',options:['正确','错误'],answer:'1',hint:'列对应未知数。',explanation:'交换系数列会交换未知数角色；必须记录变量变换，不能直接读原变量。'},
@@ -41,4 +60,6 @@ export const examTasks:Task[]=[
 {topic:3,level:'综合',prompt:'A有4列、秩为2。p,u,v都是Ax=b的解，且u−p、v−p无关。p+s(u−p)+t(v−p)是否为完整通解？',options:['是','否'],answer:'0',hint:'差向量属于哪一个空间？维数多少？',explanation:'两个差向量均在ker A中，无关且数量等于4−2，构成基础解系，所以通解完整。'},
 {topic:5,level:'综合',prompt:'a₁、a₂无关，a₃=a₁+2a₂。Ax=3a₁−a₂，A=(a₁,a₂,a₃)。输入完整通解，首行为特解。',type:'general',matrix:'1,0,1,3;0,1,2,-1',answer:'3,-1,0;-1,-2,1',hint:'比较a₁、a₂的系数。',explanation:'x₁+x₃=3，x₂+2x₃=−1，故p=(3,−1,0)，齐次方向(−1,−2,1)。'}
 ];
-export function Chapter4Exam(){const [grades,setGrades]=useState<Record<number,boolean>>({}),[report,setReport]=useState(false),[attempt,setAttempt]=useState(0);return <div className="reading-shell ch4-test"><article className="reading-article"><h1>第四章 · 100分学习诊断</h1><p>10题，每题10分；基础40%、提高40%、综合20%。建议90分钟，先在纸上写步骤再提交。此卷为独立原创学习诊断，不预测真实期末试卷；自动得分仅评价最终答案，不评价书写过程。</p><p>输入约定：分数可写1/2或0.5；向量用逗号分量，多个向量分行。通解首行写特解，其余行写一组齐次基础解系；接受不同基与特解。</p><button onClick={()=>{setAttempt(attempt+1);setGrades({});setReport(false);}}>重新测试</button><div key={attempt}>{examTasks.map((t,i)=><TaskView key={i} task={t} index={i} exam onGrade={v=>{setGrades(g=>({...g,[i]:v}));setReport(false);}}/>)}</div><button onClick={()=>setReport(true)}>完成测试并查看诊断</button>{report&&<section aria-live="polite"><h2>自动得分：{Object.values(grades).filter(Boolean).length*10} / 100</h2><p>未提交题按0分计；错误题的解析在各题下方。请在重做前解释每一步依据。</p>{[1,2,3,4,5].map(topic=>{const ids=examTasks.map((t,i)=>t.topic===topic?i:-1).filter(i=>i>=0);return <p key={topic}><Link to={`/chapter/4#sec-4-${topic}`}>§4.{topic} 复习</Link>：{ids.filter(i=>grades[i]).length}/{ids.length}题正确。{ids.some(i=>!grades[i])?'建议重做本节例题和随堂训练。':'可尝试脱离提示重新推导。'}</p>;})}</section>}</article></div>;}
+export function Chapter4Exam(){const [grades,setGrades]=useState<Record<number,boolean>>({}),[report,setReport]=useState(false),[attempt,setAttempt]=useState(0);return <ChapterStudy chapter={4} count={10} minutes={90}
+    introduction="基础、提高、综合各占 40%、40%、20%。先在纸上写完整步骤，再逐题提交，最后查看各节诊断。">
+    <div className="ch4-test te-shell"><div className="exam-scope-note"><p>输入约定：分数可写1/2或0.5；向量用逗号分量，多个向量分行。通解首行写特解，其余行写一组齐次基础解系；接受不同基与特解。</p></div><button className="te-btn te-btn--ghost" onClick={()=>{setAttempt(attempt+1);setGrades({});setReport(false);}}>重新测试</button><div key={attempt} className="te-part">{examTasks.map((t,i)=><TaskView key={i} task={t} index={i} exam onGrade={v=>{setGrades(g=>({...g,[i]:v}));setReport(false);}}/>)}</div><button className="te-btn te-btn--submit te-btn--large" onClick={()=>setReport(true)}>完成测试并查看诊断</button>{report&&<section className="te-summary" aria-live="polite"><h2>自动得分：{Object.values(grades).filter(Boolean).length*10} / 100</h2><p>未提交题按0分计；错误题的解析在各题下方。请在重做前解释每一步依据。</p>{[1,2,3,4,5].map(topic=>{const ids=examTasks.map((t,i)=>t.topic===topic?i:-1).filter(i=>i>=0);return <p key={topic}><Link to={`/chapter/4#sec-4-${topic}`}>§4.{topic} 复习</Link>：{ids.filter(i=>grades[i]).length}/{ids.length}题正确。{ids.some(i=>!grades[i])?'建议重做本节例题和随堂训练。':'可尝试脱离提示重新推导。'}</p>;})}</section>}</div></ChapterStudy>;}

@@ -101,6 +101,20 @@ export function Sidebar({ open, onClose, activeAnchor, progress }: SidebarProps)
           <span>终章 · 全书回顾</span><span className="side-top-link-en">Finale</span>
         </Link>
 
+        <nav className="side-practice-links" aria-label="独立试卷">
+          {[
+            ['/exam','期中风格专项卷'],
+            ['/finale/exam/A','期末模拟试卷 A'],
+            ['/finale/exam/B','期末模拟试卷 B'],
+          ].map(([path,label])=>(
+            <Link key={path} to={path} onClick={onClose}
+              className={'side-utility-link'+(location.pathname===path?' is-active':'')}
+              aria-current={location.pathname===path?'page':undefined}>
+              <span>{label}</span>
+            </Link>
+          ))}
+        </nav>
+
         {completedChapters.map((chapter) => {
           const expanded = activeChapterId === chapter.id;
           const basePath = getChapterBasePath(chapter.id);
@@ -162,7 +176,7 @@ export function Sidebar({ open, onClose, activeAnchor, progress }: SidebarProps)
                       className={`side-utility-link${location.pathname === utility.exam ? ' is-active' : ''}`}
                       onClick={onClose}
                     >
-                      <span className="side-link-no">100′</span>
+                      <span className="side-link-no">100 分</span>
                       <span>{chapter.id === 1 ? '期中风格专项卷' : '综合测试'}</span>
                     </Link>
                   </div>
@@ -170,7 +184,7 @@ export function Sidebar({ open, onClose, activeAnchor, progress }: SidebarProps)
               ) : (
                 <Link to={basePath} className="side-chapter-compact" onClick={onClose}>
                   <span>
-                    {chapter.sections.length} 节 · {chapter.id === 1 ? 8 : chapter.id === 2 ? 9 : 6} 个交互实验
+                    {chapter.sections.length} 节 · {chapter.id === 1 ? 8 : chapter.id === 2 ? 9 : chapter.id === 5 ? 3 : 6} 个交互实验
                   </span>
                   <span>进入本章 →</span>
                 </Link>

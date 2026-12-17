@@ -51,7 +51,7 @@ export const bookInfo = {
   title: '线性代数',
   subtitle: '结构、计算与直觉',
   kicker: '交互式精读本',
-  edition: '第一至三章 · 完整阅读版',
+  edition: '第一至四章 · 交互阅读版',
   basis:
     '朱玮、周光明、朱砾、谢清明《线性代数（第二版）》，科学出版社，ISBN 978-7-03-072939-2',
   audience: '大学一年级 · 零基础 · 一个月 · 每天 2–3 小时 · 闭卷考试',
@@ -456,6 +456,12 @@ export const chapter3Sections: SectionMeta[] = [
   },
 ];
 
+export const chapter4Sections: SectionMeta[] = ['高斯消元法','齐次线性方程组','非齐次线性方程组','投入产出数学模型','内容概要与典型例题分析'].map((title,i)=>({
+  id: `s${i+1}`, number: `4.${i+1}`, navTitle:title, title, anchor:`sec-4-${i+1}`, readingMinutes:[35,30,25,15,30][i],
+  keyConcepts:[['增广矩阵','主元','秩判定'],['基础解系','自由变量','解空间'],['特解','平移','通解'],['直接消耗系数','最终需求','平衡方程'],['参数讨论','方法选择','知识联系']][i],
+  formulas:[{label:'核心关系',tex:['Ax=b','\\dim\\ker A=n-r(A)','x=p+z,\\ Az=0','(I-C)x=d','r(A)=r(A,b)'][i]}]
+}));
+
 export const chapters: ChapterMeta[] = [
   {
     id: 1,
@@ -551,8 +557,8 @@ export const chapters: ChapterMeta[] = [
     label: '第四章',
     title: '线性方程组',
     english: 'Linear Systems',
-    status: 'planned',
-    statusLabel: '待编写',
+    status: 'complete',
+    statusLabel: '可阅读 · 原文待核对',
     blurb:
       '回到一切开始的地方：方程组什么时候有解？有多少解？如何把解写成一个清晰的结构？',
     bridge: [
@@ -592,7 +598,7 @@ export const chapters: ChapterMeta[] = [
         ],
       },
     ],
-    sections: [],
+    sections: chapter4Sections,
   },
   {
     id: 5,
@@ -676,7 +682,7 @@ export function getChapterSections(chapterId: number): SectionMeta[] {
 }
 
 export const sectionByAnchor: Record<string, SectionMeta> = Object.fromEntries(
-  [...chapter1Sections, ...chapter2Sections, ...chapter3Sections].map((section) => [section.anchor, section]),
+  [...chapter1Sections, ...chapter2Sections, ...chapter3Sections, ...chapter4Sections].map((section) => [section.anchor, section]),
 );
 
 export const chapter1Opening = {
@@ -710,6 +716,7 @@ export function getChapterOpening(chapterId: number) {
   if (chapterId === 1) return chapter1Opening;
   if (chapterId === 2) return chapter2Opening;
   if (chapterId === 3) return chapter3Opening;
+  if (chapterId === 4) return { ...chapter3Opening, title: "线性方程组", keyConcepts: ["解的判定", "基础解系", "通解"] };
   return null;
 }
 

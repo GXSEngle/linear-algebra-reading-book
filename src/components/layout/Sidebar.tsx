@@ -18,6 +18,7 @@ function readingChapterId(pathname: string): number | null {
   if (pathname === '/' || pathname === '/chapter/1') return 1;
   if (pathname === '/chapter/2') return 2;
   if (pathname === '/chapter/3') return 3;
+  if (pathname === '/chapter/4') return 4;
   return null;
 }
 
@@ -29,7 +30,7 @@ export function Sidebar({ open, onClose, activeAnchor, progress }: SidebarProps)
   const pathChapterId = pathChapterMatch ? Number(pathChapterMatch[1]) : null;
   const activeChapterId =
     currentReadingChapter ??
-    (pathChapterId && pathChapterId <= 3 ? pathChapterId : 1);
+    (pathChapterId && pathChapterId <= 4 ? pathChapterId : 1);
   const percent = Math.round(progress * 100);
   const completedChapters = chapters.filter((chapter) => chapter.status === 'complete');
   const plannedChapters = chapters.filter((chapter) => chapter.status === 'planned');

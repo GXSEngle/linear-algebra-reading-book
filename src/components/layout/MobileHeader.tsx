@@ -15,6 +15,8 @@ const PAGE_LABELS: Record<string, string> = {
   '/chapter/2': '第二章 · 矩阵',
   '/chapter/2/practice': '第二章 · 五层训练',
   '/chapter/2/exam': '第二章 · 综合测试',
+  '/chapter/4/practice': '第四章 · 分层训练',
+  '/chapter/4/exam': '第四章 · 学习诊断',
   '/chapter/3': '第三章 · 向量空间',
   '/chapter/3/practice': '第三章 · 五层训练',
   '/chapter/3/exam': '第三章 · 综合测试',
@@ -28,9 +30,9 @@ export function MobileHeader({ open, onOpen, progress }: MobileHeaderProps) {
     location.pathname === '/' ||
     location.pathname === '/chapter/1' ||
     location.pathname === '/chapter/2' ||
-    location.pathname === '/chapter/3';
+    location.pathname === '/chapter/3' || location.pathname === '/chapter/4';
   const readingLabel =
-    location.pathname === '/chapter/3'
+    location.pathname === '/chapter/4' ? '第四章 · 线性方程组' : location.pathname === '/chapter/3'
       ? '第三章 · 向量空间'
       : location.pathname === '/chapter/2'
         ? '第二章 · 矩阵'

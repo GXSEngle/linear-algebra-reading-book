@@ -1,3 +1,4 @@
+import { Opener as Ch4Opener, S1, S2, S3, S4, S5 } from './ch4/sections';
 import type { ComponentType } from 'react';
 import { getChapter, getChapterUtilityPaths } from './book';
 import { ChapterOpener as Ch1Opener } from './ch1/opener';
@@ -37,6 +38,13 @@ export interface ReadingChapterConfig {
 }
 
 export const readingChapters: Record<number, ReadingChapterConfig> = {
+  4: {
+    opener: Ch4Opener, sections: {s1:S1,s2:S2,s3:S3,s4:S4,s5:S5},
+    endTitle:'把四个问题连成一个完整答案。',
+    endChecks:['能用两个秩判断是否相容；','能解释主变量与自由变量；','能求并验证基础解系；','能用特解加齐次通解写出全部解；','能完整讨论参数特殊值。'],
+    endNote:'用纸笔重做消元，检查每个方向，最后进行100分学习诊断。',
+    practiceLabel:'第四章分层训练', examLabel:'第四章学习诊断 · 100分'
+  },
   1: {
     opener: Ch1Opener,
     sections: {
@@ -117,7 +125,7 @@ export const readingChapters: Record<number, ReadingChapterConfig> = {
     practiceLabel: '进入第三章五层训练',
     examLabel: '第三章综合测试 · 100 分',
     next: {
-      eyebrow: '下一章 · 待编写',
+      eyebrow: '下一章 · 可阅读',
       linkLabel: '第四章 线性方程组：从“有没有解”到“解的结构”',
       to: '/chapter/4',
     },

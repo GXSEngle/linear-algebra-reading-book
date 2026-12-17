@@ -1,3 +1,4 @@
+import { Chapter4Practice, Chapter4Exam } from '@/content/ch4/questions';
 import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MobileHeader } from '@/components/layout/MobileHeader';
@@ -23,7 +24,7 @@ function AppShell() {
     location.pathname === '/' ||
     location.pathname === '/chapter/1' ||
     location.pathname === '/chapter/2' ||
-    location.pathname === '/chapter/3';
+    location.pathname === '/chapter/3' || location.pathname === '/chapter/4';
 
   useEffect(() => {
     setMobileOpen(false);
@@ -74,6 +75,9 @@ function AppShell() {
           <Route path="/chapter/3" element={<ChapterReadingPage chapterId={3} />} />
           <Route path="/chapter/3/practice" element={<Chapter3PracticePage />} />
           <Route path="/chapter/3/exam" element={<Chapter3ExamPage />} />
+          <Route path="/chapter/4" element={<ChapterReadingPage chapterId={4} />} />
+          <Route path="/chapter/4/practice" element={<Chapter4Practice />} />
+          <Route path="/chapter/4/exam" element={<Chapter4Exam />} />
           <Route path="/chapter/:chapterId" element={<PlannedChapterPage />} />
           <Route path="/contents" element={<ContentsPage />} />
           <Route path="/guide" element={<GuidePage />} />

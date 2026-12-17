@@ -1,5 +1,5 @@
 import { Chapter4Practice, Chapter4Exam } from '@/content/ch4/questions';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MobileHeader } from '@/components/layout/MobileHeader';
 import { ReadingProvider, useReading } from '@/components/layout/ReadingContext';
@@ -15,6 +15,12 @@ import { GuidePage } from '@/pages/GuidePage';
 import { PlannedChapterPage } from '@/pages/PlannedChapterPage';
 import { PracticePage } from '@/pages/PracticePage';
 
+const loadFinale = () => import('@/content/finale/Finale');
+const Finale = lazy(() => loadFinale().then(m => ({ default:m.Finale })));
+const FinalPaper = lazy(() => loadFinale().then(m => ({ default:m.FinalPaper })));
+const Chapter5Practice = lazy(() => import('@/content/ch5/Chapter').then(m => ({ default:m.Chapter5Practice })));
+const Chapter5Exam = lazy(() => import('@/content/ch5/Chapter').then(m => ({ default:m.Chapter5Exam })));
+
 function AppShell() {
   const location = useLocation();
   const { activeAnchor, progress } = useReading();
@@ -24,7 +30,7 @@ function AppShell() {
     location.pathname === '/' ||
     location.pathname === '/chapter/1' ||
     location.pathname === '/chapter/2' ||
-    location.pathname === '/chapter/3' || location.pathname === '/chapter/4';
+    location.pathname === '/chapter/3' || location.pathname === '/chapter/4' || location.pathname === '/chapter/5';
 
   useEffect(() => {
     setMobileOpen(false);
@@ -66,7 +72,7 @@ function AppShell() {
       />
       <MobileHeader open={mobileOpen} onOpen={() => setMobileOpen(true)} progress={progress} />
       <main id="main-content" className="app-main" tabIndex={-1}>
-        <Routes>
+        <Suspense fallback={<p>正在打开页面…</p>}><Routes>
           <Route path="/" element={<ChapterReadingPage chapterId={1} />} />
           <Route path="/chapter/1" element={<ChapterReadingPage chapterId={1} />} />
           <Route path="/chapter/2" element={<ChapterReadingPage chapterId={2} />} />
@@ -78,13 +84,18 @@ function AppShell() {
           <Route path="/chapter/4" element={<ChapterReadingPage chapterId={4} />} />
           <Route path="/chapter/4/practice" element={<Chapter4Practice />} />
           <Route path="/chapter/4/exam" element={<Chapter4Exam />} />
+          <Route path="/chapter/5" element={<ChapterReadingPage chapterId={5} />} />
+          <Route path="/chapter/5/practice" element={<Chapter5Practice />} />
+          <Route path="/chapter/5/exam" element={<Chapter5Exam />} />
+          <Route path="/finale" element={<Finale />} />
+          <Route path="/finale/exam/:version" element={<FinalPaper />} />
           <Route path="/chapter/:chapterId" element={<PlannedChapterPage />} />
           <Route path="/contents" element={<ContentsPage />} />
           <Route path="/guide" element={<GuidePage />} />
           <Route path="/practice" element={<PracticePage />} />
           <Route path="/exam" element={<ExamPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        </Routes></Suspense>
       </main>
     </div>
   );

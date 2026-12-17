@@ -248,7 +248,7 @@ interface SceneDot {
 /* Component                                                           */
 /* ------------------------------------------------------------------ */
 
-export function OrthogonalLab() {
+export function OrthogonalLab({ experiment = "3.3" }: { experiment?: string } = {}) {
   const [dim, setDim] = useState<2 | 3>(DEFAULT_PRESET.dim);
   const [count, setCount] = useState<2 | 3>(DEFAULT_PRESET.count);
   const [vectors, setVectors] = useState<Vector[]>(() => DEFAULT_PRESET.vectors.map((vector) => [...vector]));
@@ -664,7 +664,7 @@ export function OrthogonalLab() {
 
   return (
     <LabFrame
-      experiment="3.3"
+      experiment={experiment}
       title="正交化：把斜向量掰成直角"
       subtitle="改一改向量，看内积、长度与夹角怎样变化；再逐步做 Gram–Schmidt：u₁ = v₁，u₂ = v₂ − proj_{u₁}v₂，…，最后单位化得到标准正交组。"
       observation={

@@ -21,6 +21,9 @@ const PAGE_LABELS: Record<string, string> = {
   '/chapter/3/practice': '第三章 · 五层训练',
   '/chapter/3/exam': '第三章 · 综合测试',
   '/chapter/4': '第四章 · 线性方程组',
+  '/finale': '终章 · 全书回顾',
+  '/chapter/5/practice': '第五章 · 练习',
+  '/chapter/5/exam': '第五章 · 诊断',
   '/chapter/5': '第五章 · 相似矩阵与二次型',
 };
 
@@ -30,9 +33,9 @@ export function MobileHeader({ open, onOpen, progress }: MobileHeaderProps) {
     location.pathname === '/' ||
     location.pathname === '/chapter/1' ||
     location.pathname === '/chapter/2' ||
-    location.pathname === '/chapter/3' || location.pathname === '/chapter/4';
+    location.pathname === '/chapter/3' || location.pathname === '/chapter/4' || location.pathname === '/chapter/5';
   const readingLabel =
-    location.pathname === '/chapter/4' ? '第四章 · 线性方程组' : location.pathname === '/chapter/3'
+    location.pathname === '/chapter/5' ? PAGE_LABELS['/chapter/5'] : location.pathname === '/chapter/4' ? '第四章 · 线性方程组' : location.pathname === '/chapter/3'
       ? '第三章 · 向量空间'
       : location.pathname === '/chapter/2'
         ? '第二章 · 矩阵'

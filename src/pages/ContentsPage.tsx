@@ -41,7 +41,7 @@ export function ContentsPage() {
             <p className="contents-lede">
               这本精读本严格沿《线性代数（第二版）》的五章展开：行列式记录变换的伸缩，矩阵记录变换本身，
               向量空间研究方向与张成，线性方程组把一切落回“解”，相似矩阵与二次型则让变换显出最简单的形状。
-              第一至三章已完成；第四章已加入正文、六个实验与分层训练，教材原文待核对；第五章保留目录与衔接说明。
+              五个章节均可阅读。终章汇集知识大纲、公式、易错点和两套期末模拟。
             </p>
             <div className="contents-hero-actions">
               <Link to="/chapter/3" className="btn btn--primary btn--large">
@@ -74,7 +74,7 @@ export function ContentsPage() {
               </div>
               <div>
                 <dt>当前版本</dt>
-                <dd>第一至四章可阅读 · 第四章原文待核对</dd>
+                <dd>全书五章与终章 · 第四、五章原文待核对</dd>
               </div>
             </dl>
             <p className="contents-bookcard-note">
@@ -116,8 +116,8 @@ export function ContentsPage() {
               <CircleDashed size={15} aria-hidden="true" />
             </span>
             <div>
-              <strong>第四章 · 正文与交互已加入；第五章 · 正文待编写</strong>
-              <span>第四章：5节正文、6个实验、20道随堂题与独立100分诊断；正文尚未与教材原文核对。</span>
+              <strong>第四、五章 · 方程组、相似矩阵与二次型</strong>
+              <span>第五章包括五节正文、三个实验和章节诊断。</span>
             </div>
           </div>
         </div>
@@ -254,7 +254,7 @@ export function ContentsPage() {
         <div className="contents-footer-cta">
           <div>
             <span className="page-kicker">Start reading</span>
-            <p className="contents-footer-title">继续第四章：把行列式、矩阵与向量空间汇合到线性方程组。</p>
+            <p className="contents-footer-title">从终章开始全书复习与期末实战。 <Link to="/finale">打开终章</Link></p>
           </div>
           <div className="exam-after-actions">
             <Link to="/chapter/2" className="btn btn--ghost btn--large">

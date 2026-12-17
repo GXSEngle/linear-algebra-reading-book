@@ -1,3 +1,4 @@
+import { Opener as Ch5Opener, S1 as Ch5S1, S2 as Ch5S2, S3 as Ch5S3, S4 as Ch5S4, S5 as Ch5S5 } from './ch5/Chapter';
 import { Opener as Ch4Opener, S1, S2, S3, S4, S5 } from './ch4/sections';
 import type { ComponentType } from 'react';
 import { getChapter, getChapterUtilityPaths } from './book';
@@ -38,12 +39,20 @@ export interface ReadingChapterConfig {
 }
 
 export const readingChapters: Record<number, ReadingChapterConfig> = {
+  5: {
+    opener: Ch5Opener, sections: {s1:Ch5S1,s2:Ch5S2,s3:Ch5S3,s4:Ch5S4,s5:Ch5S5},
+    endTitle:'把新坐标选对，把条件写全。',
+    endChecks:['能用齐次方程求特征空间','能说明相似与合同的区别','能验证正交对角化','能识别正定与退化边界'],
+    endNote:'先完成章节诊断，再做全书复习。',
+    practiceLabel:'第五章练习',examLabel:'第五章章节诊断',
+    next:{eyebrow:'全书复习',linkLabel:'终章 · 从理解到掌握',to:'/finale'}
+  },
   4: {
     opener: Ch4Opener, sections: {s1:S1,s2:S2,s3:S3,s4:S4,s5:S5},
     endTitle:'把四个问题连成一个完整答案。',
     endChecks:['能用两个秩判断是否相容；','能解释主变量与自由变量；','能求并验证基础解系；','能用特解加齐次通解写出全部解；','能完整讨论参数特殊值。'],
     endNote:'用纸笔重做消元，检查每个方向，最后进行100分学习诊断。',
-    practiceLabel:'第四章分层训练', examLabel:'第四章学习诊断 · 100分'
+    practiceLabel:'第四章分层训练', examLabel:'第四章学习诊断 · 100分', next:{eyebrow:'下一章',linkLabel:'第五章 · 相似矩阵与二次型',to:'/chapter/5'}
   },
   1: {
     opener: Ch1Opener,

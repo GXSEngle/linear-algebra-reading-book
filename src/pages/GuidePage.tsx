@@ -110,6 +110,50 @@ const weekOne = [
   },
 ];
 
+const laterWeeks = [
+  {
+    week: 2, start: 8, title: '第二章 矩阵', summary: '读完六节正文，练熟逆矩阵、秩与矩阵方程，再闭卷完成章节测试。',
+    links: [['打开第二章','/chapter/2'],['五层训练','/chapter/2/practice'],['综合测试','/chapter/2/exam']],
+    days: [
+      ['§2.1 矩阵概念；§2.2 加法与数乘；实验 2.1–2.2。','能判断矩阵形状、运算条件，正确计算线性组合。','2 h'],
+      ['§2.2 矩阵乘法与转置；实验 2.3–2.4。','能按行乘列，写出乘积形状并说明乘法为何通常不可交换。','2.5 h'],
+      ['§2.3 逆矩阵与伴随；实验 2.5–2.6。','能判可逆、用伴随法求逆，并正确区分矩阵方程的左乘与右乘。','2.5 h'],
+      ['§2.4 分块矩阵；实验 2.7；开始 §2.5。','能检查分块是否相容，对块对角阵求逆，辨认阶梯形和主元。','2.5 h'],
+      ['§2.5 初等矩阵、增广矩阵求逆、含参数秩；实验 2.8–2.9。','能用行变换求逆和求秩，在除参数前讨论零值。','3 h'],
+      ['§2.6 综合例题；五层训练 L1–L3。','看到新题能选乘法、分块或消元，并能独立复算例题。','2.5 h'],
+      ['五层训练 L4–L5；第二章综合测试；复查第一章错题。','120 分钟闭卷完成测试，标记运算顺序、符号和条件三类失分。','3 h'],
+    ],
+  },
+  {
+    week: 3, start: 15, title: '第三章 向量空间', summary: '从线性表示走到秩、基与坐标，最后用章节测试检验解题步骤。',
+    links: [['打开第三章','/chapter/3'],['五层训练','/chapter/3/practice'],['综合测试','/chapter/3/exam']],
+    days: [
+      ['§3.1 向量与线性运算；§3.2.1 线性表示与等价；实验 3.1。','能把线性表示写成系数方程，并说明两组向量何时张成同一空间。','2 h'],
+      ['§3.2.2–3.2.3 相关性与判定；实验 3.2；随堂题。','能给出非平凡线性关系，或用秩说明向量组无关。','2.5 h'],
+      ['§3.2.4 正交向量组；实验 3.3。','能按内积计算投影，逐步施密特正交化并检查是否已单位化。','2.5 h'],
+      ['§3.3 极大无关组、行秩与列秩；实验 3.4–3.5。','能在阶梯形中读主元编号，再从原矩阵选出极大无关组。','2.5 h'],
+      ['§3.4 基、维数与坐标；实验 3.6。','能根据三个条件判断基，并用基矩阵求同一向量的新坐标。','2.5 h'],
+      ['§3.5 综合例题；五层训练 L1–L3。','能在秩、相关性、表示系数和坐标之间选合适切入点。','2.5 h'],
+      ['五层训练 L4–L5；第三章综合测试；回看前两章错题。','120 分钟闭卷完成测试，整理一份下周求基础解系前要复习的错题。','3 h'],
+    ],
+  },
+  {
+    week: 4, start: 22, title: '第四、五章与终章', summary: '先打通方程组到特征空间，再用末三天完成两次闭卷模拟和订正。',
+    links: [['打开第四章','/chapter/4'],['打开第五章','/chapter/5'],['全书复习','/finale'],['模拟 A','/finale/exam/A'],['模拟 B','/finale/exam/B']],
+    days: [
+      ['§4.1 高斯消元与解的判定；§4.2 齐次方程组。','能判无解、唯一解、无穷多解，并独立求一组基础解系。','3 h'],
+      ['§4.3–4.5 非齐次通解、投入产出与参数；第四章分层题。','能把通解拆成特解加齐次方向，代回原组检查；能解释模型中的常数项。','3 h'],
+      ['§5.1 特征值与特征向量；特征方向实验。','能从特征方程找到实根，求对应的基础解系并代入验证。','2.5 h'],
+      ['§5.2 相似、对角化与实对称矩阵；复做施密特。','能按相同顺序构造 P、D，检验 AP=PD；实对称情形能检查 QᵀQ=I。','3 h'],
+      ['§5.3–5.4 二次型、标准形、规范形及正定；等高线实验。','能从交叉项写出对称矩阵，按要求配方或正交变换，并判定参数边界。','3 h'],
+      ['§5.5 综合例题；第五章诊断；终章知识地图及公式快查。','能说明何时用相似、何时用合同，列出五章各一项薄弱点。','2.5 h'],
+      ['期末模拟试卷 A；交卷后对照计算题评分要点。','用 120 分钟形成首次诊断，列出前三类失分。','3 h'],
+      ['回到终章按错题筛选知识点；合上解析重算 A 中的错题。','能重新独立写出错题关键步骤，特别检查公式条件和参数分支。','2.5 h'],
+      ['期末模拟试卷 B；完成考前自查。','用同样的限时检验弱项是否改进，留下最后一份公式与错因清单。','3 h'],
+    ],
+  },
+];
+
 export function GuidePage() {
   const location = useLocation();
 
@@ -181,11 +225,10 @@ export function GuidePage() {
           <div className="guide-section-head">
             <span className="guide-section-no">01</span>
             <div>
-              <h2 id="month-plan-title">一个月路线：先把前三章读“透”，再向前推进</h2>
+              <h2 id="month-plan-title">一个月路线：五章学习与期末实战</h2>
               <p className="guide-section-lede">
-                第一周把第一章读透、算熟、测一遍；第二周把第二章矩阵读透、算熟，并完成带计时的综合测试；
-                第三周把第三章向量空间读透，重点是“相关/无关、秩、极大无关组、基与坐标”。第四周按原书顺序推进；
-                当前第四、五章正文尚未编写，路线先给出，等它们上线后可以沿用同一节奏。
+                前三周分别学习行列式、矩阵和向量空间。第四阶段把这些方法用于方程组、特征值与二次型，
+                最后通过两套模拟卷检验复习效果。每天先读与算，再写下当天能独立完成的一类题。
               </p>
             </div>
           </div>
@@ -240,80 +283,33 @@ export function GuidePage() {
             </div>
           </div>
 
-          <div className="weeks-grid">
-            <article className="week-card">
-              <div className="week-card-head">
-                <span className="week-badge">Week 2</span>
-                <span className="week-card-state">已完整编写</span>
+          {laterWeeks.map(week => (
+            <div className="week-block" key={week.week}>
+              <div className="week-head">
+                <span className="week-badge">Week {week.week}</span>
+                <div><h3>{week.title}</h3><p>{week.summary}</p></div>
               </div>
-              <h3>矩阵 · 把“一个数”变成“一张变换说明书”</h3>
-              <p className="week-card-aim">目标：期中风格矩阵题不丢基础分，能写完整步骤。</p>
-              <ul>
-                <li>第 8 天：§2.1 矩阵概念 + 实验 2.1；§2.2 加法与数乘 + 实验 2.2；完成随堂检验。</li>
-                <li>第 9 天：§2.2 矩阵乘法与转置 + 实验 2.3–2.4；重点理解“行乘列”与 <M>{String.raw`AB\ne BA`}</M>。</li>
-                <li>第 10 天：§2.3 逆矩阵与伴随矩阵 + 实验 2.5–2.6；矩阵方程配项与左右乘顺序。</li>
-                <li>第 11 天：§2.4 分块矩阵 + 实验 2.7；§2.5 秩与初等变换（上）。</li>
-                <li>第 12 天：§2.5 初等矩阵与 <M>{String.raw`[A\mid E]`}</M> 求逆 + 实验 2.8–2.9；含参数秩。</li>
-                <li>第 13 天：§2.6 综合例题；五层训练 L1–L3。</li>
-                <li>第 14 天：五层训练 L4–L5；第二章综合测试（限时 120 分钟）；第一章错题回炉。</li>
-              </ul>
-              <div className="week-links">
-                <Link to="/chapter/2" className="btn btn--primary">
-                  打开第二章
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-                <Link to="/chapter/2/practice" className="btn btn--ghost">
-                  五层训练
-                </Link>
-                <Link to="/chapter/2/exam" className="btn btn--ghost">
-                  综合测试
-                </Link>
+              <div className="day-table-wrap">
+                <table className="editorial-table day-table">
+                  <thead><tr>
+                    <th scope="col">日期</th><th scope="col">今天做什么</th>
+                    <th scope="col">结束时应该能做到</th><th scope="col">时长</th>
+                  </tr></thead>
+                  <tbody>{week.days.map(([task,goal,time],i) => (
+                    <tr key={week.start+i}>
+                      <td className="day-cell">Day {week.start+i}</td><td>{task}</td>
+                      <td>{goal}</td><td className="time-cell">{time}</td>
+                    </tr>
+                  ))}</tbody>
+                </table>
               </div>
-            </article>
-            <article className="week-card">
-              <div className="week-card-head">
-                <span className="week-badge">Week 3</span>
-                <span className="week-card-state">已完整编写</span>
-              </div>
-              <h3>向量空间 · 把“一组向量”看成“一个空间”</h3>
-              <p className="week-card-aim">目标：相关/无关、秩、极大无关组、基与坐标能判断、能计算、能写步骤。</p>
-              <ul>
-                <li>第 15 天：§3.1 n 维向量与线性运算；§3.2.1 线性表示与等价 + 实验 3.1。</li>
-                <li>第 16 天：§3.2.2 相关与无关；§3.2.3 相关性判定 + 实验 3.2；完成随堂检验。</li>
-                <li>第 17 天：§3.2.4 正交向量组 + 实验 3.3；内积、夹角、施密特正交化。</li>
-                <li>第 18 天：§3.3 极大无关组与秩、行秩 = 列秩 + 实验 3.4–3.5；按列排矩阵、读主元列。</li>
-                <li>第 19 天：§3.4 基、维数与坐标 + 实验 3.6；同一向量在不同基下的坐标。</li>
-                <li>第 20 天：§3.5 综合例题；五层训练 L1–L3。</li>
-                <li>第 21 天：五层训练 L4–L5；第三章综合测试（限时 120 分钟）；前两章错题回炉。</li>
-              </ul>
-              <div className="week-links">
-                <Link to="/chapter/3" className="btn btn--primary">
-                  打开第三章
-                  <ArrowRight size={15} aria-hidden="true" />
+              <div className="week-links">{week.links.map(([label,to],i) => (
+                <Link key={to} to={to} className={`btn btn--${i===0?'primary':'ghost'}`}>
+                  {label}{i===0&&<ArrowRight size={15} aria-hidden="true"/>}
                 </Link>
-                <Link to="/chapter/3/practice" className="btn btn--ghost">
-                  五层训练
-                </Link>
-                <Link to="/chapter/3/exam" className="btn btn--ghost">
-                  综合测试
-                </Link>
-              </div>
-            </article>
-            <article className="week-card">
-              <div className="week-card-head">
-                <span className="week-badge">Week 4</span>
-                <span className="week-card-state">第四、五章待编写</span>
-              </div>
-              <h3>方程组应用、相似矩阵与二次型 · 收束与模拟</h3>
-              <p className="week-card-aim">目标：形成整本书的知识网络，完成限时综合模拟。</p>
-              <ul>
-                <li>第 22–23 天：投入产出模型；第四章典型例题与综合题。</li>
-                <li>第 24–26 天：特征值、特征向量、相似与对角化、实对称矩阵。</li>
-                <li>第 27 天：二次型、标准形、惯性定理与正定判定。</li>
-                <li>第 28–30 天：两套综合模拟 + 错题重做；只回看错题与公式清单。</li>
-              </ul>
-            </article>
-          </div>
+              ))}</div>
+            </div>
+          ))}
         </section>
 
         <section className="guide-section" id="exam-style" aria-labelledby="exam-style-title">
@@ -424,8 +420,8 @@ export function GuidePage() {
                   </tr>
                   <tr>
                     <td>特征值、对角化、二次型</td>
-                    <td>第五章（待编写）</td>
-                    <td>第五章将结合第一章行列式与矩阵性质训练</td>
+                    <td>第五章</td>
+                    <td>第五章结合第一章行列式与矩阵性质训练</td>
                   </tr>
                 </tbody>
               </table>
@@ -613,13 +609,13 @@ export function GuidePage() {
             <div className="status-card">
               <div className="status-card-head">
                 <span className="status-dot" aria-hidden="true" />
-                <h3>第四、五章 · 尚未编写正文</h3>
+                <h3>第四、五章与终章 · 已开放</h3>
               </div>
               <ul>
-                <li>已核对并展示四、五章真实目录与节次框架；</li>
-                <li>已给出第四、五章与前面内容的衔接、将回答的问题与编写计划；</li>
-                <li>尚未编写正文、例题、实验与习题——不会用空洞章节充数；</li>
-                <li>第四章将补齐高斯消元、齐次/非齐次线性方程组与解的结构；第五章是特征值、相似与二次型。</li>
+                <li>第四、五章沿用原有书目目录，教材正文范围待逐页核对。</li>
+                <li>第四章有消元与通解等实验，第五章有特征方向、正交化与二次型实验。</li>
+                <li>终章提供可检索的复习大纲、公式速查以及两套独立模拟。</li>
+                <li>第四章讲高斯消元与解的结构，第五章讲特征值、相似与二次型。</li>
               </ul>
               <Link to="/contents" className="text-link">
                 查看全书五章目录
@@ -630,14 +626,14 @@ export function GuidePage() {
           <div className="guide-final">
             <div>
               <span className="page-kicker">Now begin</span>
-              <p className="guide-final-title">第三章已经就绪：从 §3.1 开始，或回到前两章的错题。</p>
+              <p className="guide-final-title">从当前章节开始，完成当天目标后再打开心得与错题。</p>
             </div>
             <div className="exam-after-actions">
               <Link to="/chapter/2" className="btn btn--ghost btn--large">
                 第二章 · 矩阵
               </Link>
-              <Link to="/chapter/3" className="btn btn--primary btn--large">
-                开始第三章 · 向量空间
+              <Link to="/finale" className="btn btn--primary btn--large">
+                进入终章 · 全书回顾
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </div>

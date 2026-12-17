@@ -19,6 +19,7 @@ function readingChapterId(pathname: string): number | null {
   if (pathname === '/chapter/2') return 2;
   if (pathname === '/chapter/3') return 3;
   if (pathname === '/chapter/4') return 4;
+  if (pathname === '/chapter/5') return 5;
   return null;
 }
 
@@ -30,7 +31,7 @@ export function Sidebar({ open, onClose, activeAnchor, progress }: SidebarProps)
   const pathChapterId = pathChapterMatch ? Number(pathChapterMatch[1]) : null;
   const activeChapterId =
     currentReadingChapter ??
-    (pathChapterId && pathChapterId <= 4 ? pathChapterId : 1);
+    (pathChapterId && pathChapterId <= 5 ? pathChapterId : 1);
   const percent = Math.round(progress * 100);
   const completedChapters = chapters.filter((chapter) => chapter.status === 'complete');
   const plannedChapters = chapters.filter((chapter) => chapter.status === 'planned');
@@ -94,6 +95,10 @@ export function Sidebar({ open, onClose, activeAnchor, progress }: SidebarProps)
         >
           <span>全书目录</span>
           <span className="side-top-link-en">Contents</span>
+        </Link>
+
+        <Link to="/finale" className="side-top-link" onClick={onClose}>
+          <span>终章 · 全书回顾</span><span className="side-top-link-en">Finale</span>
         </Link>
 
         {completedChapters.map((chapter) => {

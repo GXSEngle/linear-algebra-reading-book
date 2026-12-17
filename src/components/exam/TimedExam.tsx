@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   AlertCircle,
@@ -120,7 +121,7 @@ function fieldExpectedNode(field: ExamField): ReactNode {
   }
 }
 
-function gradeField(
+export function gradeField(
   field: ExamField,
   raw: FieldAnswer | undefined,
   touched: boolean,
@@ -231,31 +232,64 @@ function initialFieldAnswer(field: ExamField): FieldAnswer {
   return '';
 }
 
-export function TimedExam({ data }: { data: TimedExamData }) {
+interface ExamDraft {
+  status: ExamStatus;
+  remaining: number;
+  deadline: number;
+  usedSeconds: number;
+  choiceAnswers: Record<string, number>;
+  fieldAnswers: Record<string, FieldAnswer>;
+  touchedFields: string[];
+  selfScores: Record<string, number>;
+  notes: Record<string, string>;
+  marked: Record<string, boolean>;
+}
+
+export function TimedExam({ data, storageKey }: { data: TimedExamData; storageKey?: string }) {
+  const [draft] = useState<Partial<ExamDraft>>(() => {
+    if (!storageKey) return {};
+    try { return JSON.parse(localStorage.getItem(storageKey) ?? '{}') ?? {}; }
+    catch { return {}; }
+  });
   const duration = data.durationMinutes * 60;
   const totalQuestions = useMemo(
     () => data.parts.reduce((sum, part) => sum + part.questions.length, 0),
     [data.parts],
   );
 
-  const [status, setStatus] = useState<ExamStatus>('idle');
-  const [remaining, setRemaining] = useState(duration);
-  const [usedSeconds, setUsedSeconds] = useState(0);
-  const [choiceAnswers, setChoiceAnswers] = useState<Record<string, number>>({});
-  const [fieldAnswers, setFieldAnswers] = useState<Record<string, FieldAnswer>>({});
-  const [touchedFields, setTouchedFields] = useState<Set<string>>(() => new Set());
-  const [selfScores, setSelfScores] = useState<Record<string, number>>({});
+  const [status, setStatus] = useState<ExamStatus>(draft.status ?? 'idle');
+  const [remaining, setRemaining] = useState(draft.remaining ?? duration);
+  const [usedSeconds, setUsedSeconds] = useState(draft.usedSeconds ?? 0);
+  const [choiceAnswers, setChoiceAnswers] = useState<Record<string, number>>(draft.choiceAnswers ?? {});
+  const [fieldAnswers, setFieldAnswers] = useState<Record<string, FieldAnswer>>(draft.fieldAnswers ?? {});
+  const [touchedFields, setTouchedFields] = useState<Set<string>>(() => new Set(draft.touchedFields));
+  const [selfScores, setSelfScores] = useState<Record<string, number>>(draft.selfScores ?? {});
   const [confirmOpen, setConfirmOpen] = useState(false);
+
+  const [notes,setNotes] = useState(draft.notes ?? {});
+  const [marked,setMarked] = useState(draft.marked ?? {});
+  const [deadline,setDeadline] = useState(draft.deadline ?? 0);
+
+  useEffect(() => {
+    if (!storageKey) return;
+    try {
+      const snapshot: ExamDraft = { status,remaining,deadline,usedSeconds,choiceAnswers,fieldAnswers,
+        touchedFields:[...touchedFields],selfScores,notes,marked };
+      localStorage.setItem(storageKey, JSON.stringify(snapshot));
+    } catch { /* local storage may be unavailable */ }
+  }, [storageKey,status,remaining,deadline,usedSeconds,choiceAnswers,fieldAnswers,touchedFields,selfScores,notes,marked]);
 
   const submitted = status === 'submitted';
 
   useEffect(() => {
     if (status !== 'running') return undefined;
-    const timer = window.setInterval(() => {
-      setRemaining((previous) => Math.max(0, previous - 1));
-    }, 1000);
+    if (storageKey && !deadline) { setDeadline(Date.now() + remaining * 1000); return; }
+    const tick = () => setRemaining(previous => Math.max(0, storageKey ?
+      Math.ceil((deadline - Date.now()) / 1000) : previous - 1));
+    if (storageKey) tick();
+    const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
-  }, [status]);
+  }, [status,storageKey,deadline]);
 
   useEffect(() => {
     if (status === 'running' && remaining === 0) {
@@ -342,7 +376,7 @@ export function TimedExam({ data }: { data: TimedExamData }) {
       totalEarned: autoEarned + selfEarned,
       totalMax: autoMax + selfMax,
       fields: outcomes,
-      answered: outcomes.every((item) => item.answered),
+      answered: outcomes.length > 0 ? outcomes.every((item) => item.answered) : !storageKey || Boolean(notes[question.id]?.trim()),
     };
   };
 
@@ -354,7 +388,7 @@ export function TimedExam({ data }: { data: TimedExamData }) {
       })),
     // outcomeOf depends on the answer state below; listing the state keeps the memo honest.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data.parts, choiceAnswers, fieldAnswers, touchedFields, selfScores],
+    [data.parts, choiceAnswers, fieldAnswers, touchedFields, selfScores, notes],
   );
 
   const autoEarned = allOutcomes.reduce(
@@ -390,7 +424,7 @@ export function TimedExam({ data }: { data: TimedExamData }) {
 
   const handleSubmitClick = () => {
     if (submitted) return;
-    if (unanswered > 0) {
+    if (storageKey || unanswered > 0) {
       setConfirmOpen(true);
       return;
     }
@@ -399,6 +433,9 @@ export function TimedExam({ data }: { data: TimedExamData }) {
 
   const resetExam = () => {
     setStatus('idle');
+    setDeadline(0);
+    setNotes({});
+    setMarked({});
     setRemaining(duration);
     setUsedSeconds(0);
     setChoiceAnswers({});
@@ -715,7 +752,7 @@ export function TimedExam({ data }: { data: TimedExamData }) {
           </div>
           <p>
             对照上面的评分要点，给自己步骤分（0–{question.selfPoints} 分）。
-            {selfScores[question.id] === undefined ? ' 尚未自评时按 0 分计入。' : ''}
+            {selfScores[question.id] === undefined ? ' 尚待自评。' : ''}
           </p>
           <div className="te-self-btns" role="group" aria-label="步骤分自评">
             {Array.from({ length: question.selfPoints + 1 }, (_, score) => {
@@ -783,6 +820,15 @@ export function TimedExam({ data }: { data: TimedExamData }) {
           </p>
         ) : null}
 
+        {storageKey && question.type === 'comprehensive' && <label>
+          解题草稿
+          <textarea value={notes[question.id] ?? ''} readOnly={submitted} onChange={e => {
+            ensureRunning();
+            setNotes(previous => ({...previous,[question.id]:e.target.value}));
+          }}/>
+        </label>}
+        {storageKey && !submitted && <label><input type="checkbox" checked={!!marked[question.id]}
+          onChange={e => setMarked(previous => ({...previous,[question.id]: e.target.checked}))}/> 待检查</label>}
         {renderFeedback(question, outcome)}
       </article>
     );
@@ -833,7 +879,7 @@ export function TimedExam({ data }: { data: TimedExamData }) {
                 </button>
               ) : null}
               {status === 'running' ? (
-                <button type="button" className="te-btn te-btn--ghost" onClick={() => setStatus('paused')}>
+                <button type="button" className="te-btn te-btn--ghost" hidden={Boolean(storageKey)} onClick={() => setStatus('paused')}>
                   <Pause size={15} aria-hidden="true" /> 暂停
                 </button>
               ) : null}
@@ -866,7 +912,7 @@ export function TimedExam({ data }: { data: TimedExamData }) {
         {submitted
           ? '已交卷：下方显示自动判分、综合题自评与全部解析。综合题的步骤分请对照评分要点自行评估。'
           : status === 'idle'
-            ? '点击「开始计时」或直接作答（首次作答会自动开始计时）；时间到会自动交卷。建议先浏览全卷，再按“选择 → 填空 → 计算 → 综合”的顺序作答。'
+            ? '点击「开始计时」或直接作答（首次作答会自动开始计时）；时间到会自动交卷。建议先浏览全卷并分配时间。'
             : '计时中。交卷前不显示答案与解析；时间到会自动交卷。'}
       </div>
 
@@ -899,12 +945,25 @@ export function TimedExam({ data }: { data: TimedExamData }) {
             </div>
           </div>
           <p className="te-summary-note">
-            客观题、填空题与计算题的最终结果由程序自动判分；综合题采用“最终结果自动判分 + 步骤分自评”，未自评按 0 分计。
+            客观题、填空题与计算题的最终结果由程序自动判分；综合题采用“最终结果自动判分 + 步骤分自评”，未自评题待补分，当前总分为已确认得分。
             建议先把错题按“知识点—错因—正确切入点”记一遍，再重新限时做一次。
           </p>
         </section>
       ) : null}
 
+      {storageKey && <section className="finale-exam-nav no-print" aria-label={submitted?'考后诊断':'题目导航'}>
+        {allOutcomes.flatMap(part => part.questions.map(({question,outcome}) => {
+          const pending = question.type === 'comprehensive' && selfScores[question.id] === undefined;
+          const wrong = outcome.autoEarned < outcome.autoMax;
+          if (submitted && !pending && !wrong && outcome.answered) return null;
+          return <a key={question.id} href={`#te-${question.id}`} className="btn btn--outline">
+            {question.id.startsWith('f')?'填空':question.id.startsWith('s')?'选择':'计算'}{question.id.slice(1)}
+            {outcome.answered ? ' · 已答' : ' · 未答'}{marked[question.id]?' · 待检查':''}
+            {submitted && pending?' · 待自评':''}{submitted && wrong && outcome.answered?' · 订正':''}
+          </a>;
+        }))}
+        {submitted && <p>请把未答、失分与待自评题逐一处理。跨章题的表现只能说明该题所用方法，单题不足以判断整章掌握。 <Link to="/finale#review">按知识点复习</Link></p>}
+      </section>}
       {data.parts.map((part) => {
         const max = partMax(part);
         return (
@@ -957,7 +1016,7 @@ export function TimedExam({ data }: { data: TimedExamData }) {
               <AlertCircle size={22} />
             </span>
             <h2 id="te-confirm-title" className="te-confirm-title">
-              还有 {unanswered} 题未作答
+              {unanswered ? '还有 ' + unanswered + ' 题未作答' : '确认提交本次试卷'}
             </h2>
             <p id="te-confirm-desc" className="te-confirm-desc">
               交卷后将立即判分并显示全部答案与解析，不能再修改本次作答。确定现在交卷吗？

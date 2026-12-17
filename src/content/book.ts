@@ -51,7 +51,7 @@ export const bookInfo = {
   title: '线性代数',
   subtitle: '结构、计算与直觉',
   kicker: '交互式精读本',
-  edition: '第一至四章 · 交互阅读版',
+  edition: '五章 · 交互阅读版',
   basis:
     '朱玮、周光明、朱砾、谢清明《线性代数（第二版）》，科学出版社，ISBN 978-7-03-072939-2',
   audience: '大学一年级 · 零基础 · 一个月 · 每天 2–3 小时 · 闭卷考试',
@@ -462,6 +462,12 @@ export const chapter4Sections: SectionMeta[] = ['高斯消元法','齐次线性�
   formulas:[{label:'核心关系',tex:['Ax=b','\\dim\\ker A=n-r(A)','x=p+z,\\ Az=0','(I-C)x=d','r(A)=r(A,b)'][i]}]
 }));
 
+export const chapter5Sections: SectionMeta[] = ['特征值与特征向量','相似矩阵','二次型及其标准形','正定二次型','内容概要与典型例题分析'].map((title,i)=>({
+  id: `s${i+1}`, number: `5.${i+1}`, navTitle:title, title, anchor:`sec-5-${i+1}`, readingMinutes:[30,35,30,25,15][i],
+  keyConcepts:[['特征方向','特征空间'],['换基','对角化','标准正交基'],['交叉项','合同','配方'],['惯性','正定'],['方法选择','跨章复习']][i],
+  formulas:[{label:'核心关系',tex:[String.raw`Av=\lambda v`,String.raw`AP=PD`,String.raw`B=P^TAP`,String.raw`\Delta_k>0`,String.raw`Q^TAQ=D`][i]}]
+}));
+
 export const chapters: ChapterMeta[] = [
   {
     id: 1,
@@ -606,8 +612,8 @@ export const chapters: ChapterMeta[] = [
     label: '第五章',
     title: '相似矩阵与二次型',
     english: 'Similarity & Quadratic Forms',
-    status: 'planned',
-    statusLabel: '待编写',
+    status: 'complete',
+    statusLabel: '可阅读 · 原文待核对',
     blurb:
       '有些方向在变换下只被拉长、不被扭转。找到这些方向，复杂的变换就能被化成简单的对角形；二次型也随之被看透。',
     bridge: [
@@ -669,7 +675,7 @@ export const chapters: ChapterMeta[] = [
         ],
       },
     ],
-    sections: [],
+    sections: chapter5Sections,
   },
 ];
 
@@ -682,7 +688,7 @@ export function getChapterSections(chapterId: number): SectionMeta[] {
 }
 
 export const sectionByAnchor: Record<string, SectionMeta> = Object.fromEntries(
-  [...chapter1Sections, ...chapter2Sections, ...chapter3Sections, ...chapter4Sections].map((section) => [section.anchor, section]),
+  [...chapter1Sections, ...chapter2Sections, ...chapter3Sections, ...chapter4Sections, ...chapter5Sections].map((section) => [section.anchor, section]),
 );
 
 export const chapter1Opening = {
@@ -716,6 +722,7 @@ export function getChapterOpening(chapterId: number) {
   if (chapterId === 1) return chapter1Opening;
   if (chapterId === 2) return chapter2Opening;
   if (chapterId === 3) return chapter3Opening;
+  if (chapterId === 5) return { ...chapter3Opening, title: "相似矩阵与二次型", keyConcepts: ["特征空间", "对角化", "二次型"] };
   if (chapterId === 4) return { ...chapter3Opening, title: "线性方程组", keyConcepts: ["解的判定", "基础解系", "通解"] };
   return null;
 }

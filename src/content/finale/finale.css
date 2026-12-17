@@ -1,0 +1,10 @@
+.finale .reading-article { margin-inline:auto; }
+.finale-entry { padding: .9rem 0; border-top: 1px solid #8885; }
+.finale input[type=search], .finale select, .finale textarea { background:transparent; border:1px solid #8888; color:inherit; padding:.45rem; max-width:100%; }
+.finale-controls label, .finale .practice-option { display:block; }
+.finale-checks { list-style:none; padding:0; }
+.finale-checks input, .practice-option input { margin-right:.6em; }
+.finale-paper-nav { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; padding:1rem; }
+.finale textarea { display:block; min-height:5rem; width:100%; }
+.finale .book-section { scroll-margin-top:5rem; }
+.finale-exam-nav { display:flex; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
